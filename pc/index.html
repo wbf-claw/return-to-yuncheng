@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#193f39">
+<meta name="description" content="GTA-运城学院。从南大门走过王通楼、子夏楼和南风公寓，一路到西门。">
+<title>GTA-运城学院</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect fill='%239c4332' width='40' height='40' rx='7'/%3E%3Cpath stroke='%23fff1d9' d='M7 34V6h26v27H13V12h14v15h-8v-9' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ color-scheme:light;
+ --paper:#fff9e9;--ink:#1b352e;--dark:#0e211fd6;--sun:#ffda8c;--sun2:#f7c673;
+ --w:clamp(22px,2.72vw,49px);--top:calc(var(--w) + env(safe-area-inset-top,0px));
+ --left:calc(var(--w) + env(safe-area-inset-left,0px));--right:calc(var(--w) + env(safe-area-inset-right,0px));
+ --bottom:calc(var(--w) + env(safe-area-inset-bottom,0px));
+ --panel:rgba(16,35,32,.75);--hairline:1px solid rgba(248,249,226,.29);--depth:0 6px 26px #0e1f212b,0 1px 4px #102d292e;
+ --soft:blur(17px) saturate(1.06);--silk:0 2px 12px #182e39aa,0 1px 2px #10181255;
+ --pad:clamp(22px,2vw,34px)
+}
+body,html{background:#1c3b33;color:var(--paper);font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html,body,#world,#hud,#intro,#overlay{position:fixed;inset:0;width:100%;height:100%;margin:0;overflow:hidden;touch-action:none}
+button,a{touch-action:manipulation}
+button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;cursor:pointer;font:inherit;border:none;border-radius:11px;background:none;padding:0;letter-spacing:.03em;white-space:nowrap;transition:background-color .16s,color .16s,transform .16s}
+button:disabled{opacity:.53;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid #e87f31;outline-offset:4px}
+button:not(:disabled):active{transform:scale(.949)}
+[hidden]{display:none!important}
+#world{display:block;cursor:grab;outline:none}
+#world:active{cursor:grabbing}
+h1,h2,p{margin:0}
+h1{font-family:Ink,"Kaiti SC","STKaiti",serif;font-size:clamp(36px,3.32vw,60px);font-weight:normal;letter-spacing:.042em;line-height:1}
+i[data-icon]{font-style:normal;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+svg{display:block;width:1.43em;height:1.43em}
+#intro{display:grid;place-items:center;background:radial-gradient(ellipse at 71% -5%,#42645100 0%,#1b382d 140%),linear-gradient(181deg,#6e9093,#385950 64%,#13332c);z-index:12;pointer-events:none;transition:opacity .49s .04s}
+body[data-ready="1"] #intro{opacity:0}
+.opening{text-align:center;position:relative}
+.opening small,.opening button{position:absolute;top:calc(100% + 19px);left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;letter-spacing:.07em}
+.opening small{color:#e8f4ee;animation:slow .45s 3s both}
+.opening button{display:none;pointer-events:auto;background:var(--sun);border-radius:24px;color:#18362d;font-weight:bold;min-height:44px;padding:0 18px}
+#intro.retry :is(small,i){visibility:hidden}
+#intro.retry button{display:block}
+@keyframes slow{from{opacity:0}to{opacity:.85}}
+.opening h1{font-size:clamp(42px,5vw,67px);letter-spacing:.112em}
+.opening span{display:block;font-size:13px;letter-spacing:.35em;opacity:.87;margin:17px 0 22px}
+.opening i{width:100%;height:1px;background:#ffffff33;display:block;overflow:hidden}
+.opening i:after{display:block;content:'';height:1px;width:45%;background:var(--sun);animation:enter 1.38s ease infinite}
+@keyframes enter{from{transform:translateX(-110%)}to{transform:translateX(230%)}}
+#hud{pointer-events:none;z-index:1;background:linear-gradient(#0d252c60,transparent min(23vh,184px)),linear-gradient(0deg,#0c1d22a3,transparent min(26vh,246px))}
+#hud button,#joystick{pointer-events:auto}
+#hud>*,#notice,#alert{position:absolute}
+.brand{top:var(--top);left:var(--left);text-shadow:var(--silk)}
+.brand-title,.school,.day,#tools,#locator,.where,#guideTag,#guideButtons,#placeRow,.keys,.keys span,#motion,#meter,#interact,.choice,.choice>div,.dialog header,.caption,#mapbox footer{display:flex;align-items:center}
+.brand-title{gap:9px;margin-left:-.14em}
+.seal{background:#a44231ee;border-radius:4px;color:#fff0d7;box-shadow:0 1px 3px #71281c4a;transform:rotate(-3deg);padding:1.1px}
+.seal svg{width:23px;height:23px}
+.school{letter-spacing:.224em;margin:9px 0 0 .16em;font-size:13px;font-weight:580;line-height:1}
+.school span{width:3px;height:3px;border-radius:50%;background:var(--sun);margin:0 .78em}
+.day{left:50%;top:calc(var(--top) + 3px);transform:translateX(-50%);text-shadow:var(--silk);gap:11px;font-size:14px;letter-spacing:.087em;font-weight:580}
+.day b{height:11px;width:1px;background:#fff8dd8a}
+.day svg,.where svg,#guideTag svg,.caption svg{color:var(--sun)}
+.day time{font-variant-numeric:tabular-nums;letter-spacing:.032em}
+#tools,#path,#motion button,.where,#meter,#notice,#alert{background:var(--panel);backdrop-filter:var(--soft);-webkit-backdrop-filter:var(--soft);box-shadow:var(--depth);border:var(--hairline)}
+#tools{top:var(--top);right:var(--right);border-radius:25px;gap:4px;padding:3px 7px}
+#tools button{width:40px;height:38px;border-radius:50%}
+#locator{top:calc(var(--top) + 63px);right:var(--right);flex-direction:column;gap:7px}
+#mini{border-radius:50%;width:148px;height:148px;position:relative;padding:3px;background:#102923ab;border:1px solid #fbf5dfb0;box-shadow:var(--depth),inset 0 0 0 1px #1c292352;isolation:isolate}
+#mini canvas{border-radius:50%;width:100%;height:100%;display:block;background:#ccdab5}
+#mini>span{position:absolute;right:1px;bottom:5px;background:#203e38;color:#fff7e3;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;border:1.4px solid #f3eddc}
+#mini svg{width:17px;height:17px}
+.where{border-radius:22px;gap:4px;padding:5px 11px;font-size:12px;max-width:180px}
+.where span{overflow:hidden;text-overflow:ellipsis}
+.where svg{width:14px;height:14px}
+#path{left:var(--left);bottom:var(--bottom);border-radius:20px;padding:18px 19px 17px;min-width:239px}
+#guideTag{color:#e7e8db;gap:7px;font-size:12px;letter-spacing:.076em}
+#guideTag svg{width:17px;height:17px}
+#progress{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:auto;margin-left:11px}
+#progress b{height:5px;width:5px;border-radius:10px;background:#f7f3df66;display:block}
+#progress b.past{background:#ffffeed6}
+#progress b.on{background:var(--sun);width:15px}
+#placeRow button{gap:14px;justify-content:space-between;flex:1;align-items:baseline;line-height:1.27;text-align:left;margin-top:6px;letter-spacing:.048em}
+#toward{font-size:23px;font-weight:660}
+#distance{color:#f6f3e3dc;font-size:13px;letter-spacing:.027em;font-variant-numeric:tabular-nums}
+#guideButtons{margin-top:15px;gap:7px}
+#guideButtons button{height:39px;font-size:14px}
+button.accent{background:var(--sun);color:#1e352e;font-weight:640;padding:0 14px 0 10px;gap:6px}
+button.accent svg{width:18px;height:18px}
+#guideButtons .accent{flex:auto}
+#guideButtons button:not(.accent){border-radius:11px;background:#eef1d718;width:39px;font-size:13px}
+kbd{display:inline-flex;justify-content:center;align-items:center;line-height:1;min-width:19px;height:20px;font:560 11px/1 system-ui,sans-serif;letter-spacing:0;border:1px solid #fff7eb73;padding:2px 5px;border-radius:5px}
+.accent kbd,.options kbd{border-color:#23383047;color:#24362e;margin-left:3px}
+.keys{gap:16px;left:50%;bottom:calc(var(--bottom) + 12px);transform:translateX(-50%);text-shadow:0 1px 5px #020b0ab3;font-size:13px;font-weight:510;letter-spacing:.025em;color:#fffdf1;white-space:nowrap}
+.keys span{gap:7px}
+.keys kbd{background:#06160f31;height:22px;font-size:12px}
+#interact{left:50%;bottom:calc(var(--bottom) + 74px);transform:translateX(-50%);flex-direction:column;gap:9px}
+#interact button{height:45px;box-shadow:var(--depth);border-radius:26px;padding:0 18px;gap:8px}
+#motion{bottom:var(--bottom);right:var(--right);gap:10px}
+#motion button{border-radius:17px;height:54px;gap:7px;padding:0 14px;font-size:13px}
+#motion svg{width:22px;height:22px}
+#motion button.active{background:var(--sun);color:var(--ink)}
+#motion button.active kbd{border-color:#23383047}
+#motion #brake{display:none}
+body[data-riding] #motion #brake{display:flex}
+body[data-riding] #motion #run,body[data-riding] #path,body[data-riding] .keys{display:none}
+#meter{bottom:var(--bottom);left:var(--left);border-radius:26px;gap:6px;font-size:12px;padding:2px 17px 4px;font-variant-numeric:tabular-nums}
+#meter strong{font-size:24px}
+body:not([data-riding]) #meter,#joystick,#run{display:none}
+#notice,#alert{z-index:3;top:calc(var(--top) + 50px);left:50%;width:max-content;max-width:min(80vw,510px);transform:translateX(-50%);opacity:0;font-size:14px;line-height:1.5;text-align:center;border-radius:30px;padding:9px 19px;transition:opacity .23s;letter-spacing:.033em}
+#notice{pointer-events:none}
+#notice.show,#alert{opacity:1}
+#alert{top:calc(var(--top) + 109px);color:var(--ink);background:#ffdb91;font-weight:550;padding:8px 16px;font-size:12px;white-space:normal}
+#alert:not(:disabled):active{transform:translateX(-50%) scale(.96)}
+#teach{left:50%;bottom:calc(var(--bottom) + 44px);transform:translate(-50%);text-shadow:var(--silk);font-size:12px;letter-spacing:.06em}
+#overlay{z-index:5;display:grid;place-items:center;background:#07181372;backdrop-filter:blur(9px) saturate(.83);-webkit-backdrop-filter:blur(9px) saturate(.83);padding:calc(12px + env(safe-area-inset-top)) calc(15px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(15px + env(safe-area-inset-left));touch-action:pan-y}
+.dialog{color:var(--ink);border-radius:26px;background:#fbf8ef;box-shadow:0 24px 96px #06181265;padding:var(--pad);width:min(484px,100%);max-height:100%;min-height:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
+#overlay[data-panel=map] #settings,#overlay[data-panel=pause] #mapbox{display:none}
+.dialog header{justify-content:space-between;margin-bottom:21px}
+.dialog header small{font-size:11px;color:#697871;letter-spacing:.146em}
+h2{font-size:26px;font-weight:665;line-height:1.33;margin-top:3px;letter-spacing:.048em}
+.dialog header button{border:1px solid #233e342b;border-radius:50%;width:38px;height:38px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.options button{padding:10px 14px;height:46px;background:#e8ede3;justify-content:flex-start;gap:10px;border-radius:12px;font-size:14px}
+.options svg,.resume svg,.caption svg{width:18px;height:18px}
+.options kbd{margin-left:auto;border-color:#344f3824;color:#556b61;font-size:10px}
+.choice{justify-content:space-between;margin-top:12px;font-size:13px;gap:12px}
+.choice>div{background:#eeebe2;border-radius:11px;padding:3px;gap:2px}
+.choice button{padding:0 11px;height:34px;border-radius:9px;color:#58665d}
+.choice .active,.resume{background:#214b40;color:#fff9e6}
+.help{padding-top:15px;margin-top:20px;border-top:1px solid #d6dcce;color:#5a685f;font-size:12px;line-height:1.77;letter-spacing:.026em}
+.help p+p{margin-top:7px}
+.help a{color:#205e51}
+.resume{width:100%;border-radius:14px;height:48px;font-weight:620;margin-top:19px}
+#mapbox{width:min(962px,100%)}
+#scope{display:flex;align-items:center;background:#edece1;border-radius:22px;padding:3px;margin:0 15px 0 auto}
+#scope button{width:auto;height:32px;min-height:0;border:0;border-radius:21px;padding:0 17px;font-size:13px;color:#506358}
+#scope [aria-pressed=true]{background:#234f44;color:white}
+@media(max-width:660px),(max-height:495px){
+ #scope{padding:2px;margin-right:9px}
+ #scope button{height:29px;padding:0 9px;font-size:11px}
+}
+@media(max-width:385px){
+ #mapbox header small{display:none}
+ #mapbox header button[data-act=close]{width:30px;height:30px}
+ #scope{margin-right:4px}
+ #scope button{padding:0 7px}
+}
+#mapLayout{display:grid;grid-template-columns:1fr 257px;gap:21px}
+#mapView{border-radius:15px;overflow:hidden;position:relative;min-height:360px}
+#plan{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.caption{font-size:12px;position:absolute;bottom:12px;left:12px;gap:5px;padding:5px 11px;border-radius:20px;background:#1e3028cc;color:#ffffe6;pointer-events:none}
+#station>div{color:#667569;font-size:12px;padding:0 10px 8px;letter-spacing:.06em}
+#station nav{display:grid;gap:4px}
+#station button{justify-content:flex-start;padding:5px 12px;height:clamp(42px,5.58vh,64px);background:#f0efe6;text-align:left;gap:11px}
+#station button.active{background:#dbe6d6}
+#station button b{border-radius:50%;background:#fffef8;color:#646f60;display:grid;place-items:center;width:24px;height:24px;font-size:12px}
+#station button.active b{color:white;background:#275348}
+#station button span{margin-left:auto;font-size:12px;color:#697b6f}
+#station button i{margin-left:auto;color:#819283}
+#station button i svg{width:17px}
+#mapbox footer{gap:24px;justify-content:flex-end;margin-top:20px}
+#mapbox footer .resume{margin:0;width:247px}
+@media (hover:hover){
+ #tools button:hover,#guideButtons button:not(.accent):hover{background:#fbf8e12e}
+ .accent:hover,#motion button:hover{color:#1a3226;background:#ffdf9e}
+ .resume:hover,.choice .active:hover{background:#2e6756}
+ .options button:hover,.dialog header button:hover,.choice button:not(.active):hover,#station button:hover{background:#d7e2d4}
+ #mini:hover{border-color:var(--paper);transform:scale(1.039)}
+}
+body.clean :is(#hud,#notice){display:none}
+body[data-menu] #hud{opacity:.18}
+@media (max-width:1130px){.keys span:nth-child(4){display:none}.keys{gap:10px}#motion button{padding:0 12px}#motion span{display:none}}
+@media (max-width:929px){.keys span:nth-child(n+3){display:none}#motion kbd{display:none}#path{min-width:200px}.where{max-width:136px}#mapLayout{grid-template-columns:1fr 213px}}
+body.touch{--w:19px;--joy:124px}
+body.touch #path{top:calc(var(--top) + 86px);bottom:auto;padding:9px 10px 10px;min-width:160px;border-radius:15px}
+body.touch :is(#guideTag,.keys,kbd){display:none}
+body.touch #placeRow button{margin:0 3px;gap:9px}
+body.touch #toward{font-size:15px}
+body.touch #distance{font-size:11px}
+body.touch #guideButtons{margin-top:6px;gap:4px}
+body.touch #guideButtons button{font-size:12px;height:34px;border-radius:10px}
+body.touch #guideButtons .accent{gap:2px;padding:0 8px 0 4px}
+body.touch #guideButtons button:not(.accent){width:34px}
+body.touch #tools{gap:1px;padding:2px 4px}
+body.touch #tools button{width:36px;height:35px}
+body.touch #mini{width:106px;height:106px}
+body.touch #mini span{width:25px;height:25px;bottom:2px}
+body.touch #mini svg{width:14px}
+body.touch #locator{top:calc(var(--top) + 50px);gap:5px;right:calc(var(--right) + 7px)}
+body.touch .where{font-size:11px;padding:4px 8px}
+body.touch #joystick{width:var(--joy);height:var(--joy);display:grid;place-items:center;bottom:calc(var(--bottom) + 10px);left:calc(var(--left) + 9px);border-radius:50%;background:#13241e47;border:1.42px solid #fff5da90;box-shadow:inset 0 3px 21px #102b1d2e,0 3px 17px #0a1b173d;touch-action:none}
+#joystick:before,#joystick:after,#joystick>div:before,#joystick>div:after{content:'';display:block;position:absolute;top:7%;left:46%;width:8%;height:8%;border:solid #fffce0bc;border-width:2px 0 0 2px;transform:rotate(45deg)}
+#joystick:after{top:auto;bottom:7%;transform:rotate(225deg)}
+#joystick>div:before{left:7%;top:46%;transform:rotate(-45deg)}
+#joystick>div:after{left:auto;right:7%;top:46%;transform:rotate(135deg)}
+#joystick b{display:block;width:calc(var(--joy)*.446);height:calc(var(--joy)*.446);border-radius:50%;background:#fcfaedc7;box-shadow:0 3px 11px #10282049,inset 0 1px 1px white;border:1px solid #fffae8bf}
+body.touch #motion{display:grid;bottom:calc(var(--bottom) + 15px);grid-template-columns:61px 61px;gap:9px}
+body.touch #motion button{flex-direction:column;height:61px;width:61px;border-radius:50%;gap:2px;font-size:11px;padding:0;touch-action:none}
+body.touch #motion button span{display:block}
+body.touch:not([data-riding]) #run{display:flex}
+body.touch #run,body.touch #brake{grid-row:1;grid-column:2}
+body.touch #motion [data-act=bike],body.touch #motion [data-act=car]{grid-row:2}
+body.touch #meter{top:calc(var(--top) + 93px);bottom:auto;font-size:11px}
+body.touch #meter strong{font-size:20px}
+body.touch #notice,body.touch #alert{top:auto;bottom:calc(var(--bottom) + 177px);font-size:12px;max-width:min(84vw,405px);padding:7px 13px}
+body.touch #alert{bottom:auto;top:calc(var(--top) + 182px)}
+body.touch #interact{bottom:calc(var(--bottom) + 88px)}
+body.touch #interact button{font-size:12px;height:40px;padding:0 12px}
+@media(max-width:759px){
+ :root,body.touch{--w:15px;--pad:18px;--joy:108px}
+ .brand h1{font-size:31px}.school{font-size:10.7px;margin-top:7px}.seal svg{width:18px;height:18px}
+ .day{left:var(--left);top:calc(var(--top) + 57px);transform:none;font-size:11px;gap:6px}
+ .day svg{width:14px;height:14px}
+ body.touch #path{top:calc(var(--top) + 89px)}
+ .dialog{border-radius:21px}
+ .dialog header{margin-bottom:14px}
+ .options{gap:6px;margin-bottom:17px}
+ .options button{padding:7px 10px;font-size:13px;gap:6px;height:41px}
+ .choice{font-size:12px;gap:3px}
+ .choice button{padding:0 clamp(4px,2.08vw,10px);height:32px;font-size:11px}
+ .choice>div{gap:1px}
+ .help{margin-top:17px;padding-top:11px;font-size:11px}
+ h2{font-size:21px}
+ #mapLayout{grid-template-columns:1fr;gap:12px}
+ #mapView{height:clamp(198px,37vh,410px);min-height:0}
+ .caption{font-size:10px;bottom:7px;left:7px}
+ #station nav{grid-template-columns:1fr 1fr;gap:6px}
+ #station button{gap:6px;font-size:12px;height:39px;padding:4px 8px}
+ #station button b{width:19px;height:19px;font-size:11px}
+ #station button i{display:none}
+ #station button span{font-size:10px}
+ #mapbox footer{margin-top:14px;gap:7px;justify-content:space-between;font-size:12px}
+ #mapbox footer .resume{width:60%;height:43px}
+}
+@media(max-height:560px){
+ body.touch,:root{--w:12px;--pad:16px;--joy:100px}
+ .brand h1{font-size:29px}.school{font-size:10px;letter-spacing:.14em;margin-top:5px}.seal svg{width:17px;height:17px}
+ body.touch #path{top:calc(var(--top) + 55px);min-width:153px;padding:7px 8px 8px}
+ body.touch .day{top:var(--top);left:50%;transform:translateX(-50%);font-size:11px}
+ body.touch #locator{right:calc(var(--right) + 13px);top:calc(var(--top) + 45px)}
+ body.touch #mini{height:92px;width:92px}
+ body.touch .where{font-size:10px;padding:3px 6px}
+ body.touch #motion{grid-template-columns:52px 52px;gap:6px;bottom:var(--bottom)}
+ body.touch #motion button{height:52px;width:52px;gap:0;font-size:10px}
+ body.touch #joystick{bottom:var(--bottom)}
+ body.touch #motion svg{height:21px}
+ body.touch #meter{top:calc(var(--top) + 57px)}
+ body.touch #interact{bottom:calc(var(--bottom) + 44px)}
+ body.touch #notice{bottom:calc(var(--bottom) + 9px);max-width:49vw;font-size:11px}
+ body.touch #alert{top:calc(var(--top) + 32px);max-width:46vw}
+ .dialog{border-radius:19px}
+ .dialog header{margin-bottom:10px}h2{font-size:19px}.dialog header small{display:none}
+ #mapLayout{grid-template-columns:minmax(165px,1fr) minmax(235px,.97fr);gap:11px}
+ #mapbox{width:min(820px,100%)}
+ #mapView{height:auto;min-height:146px}
+ #station nav{grid-template-columns:1fr 1fr;gap:4px}
+ #station button{height:34px;font-size:12px;padding:4px 8px;gap:6px}
+ #station button i{display:none}
+ #station button b{width:20px;height:20px}
+ #station button span{font-size:10px}
+ #station>div{padding-bottom:5px;font-size:11px}
+ #mapbox footer{margin-top:10px;font-size:12px}#mapbox footer .resume{height:35px;width:193px}
+ .caption{font-size:10px;padding:3px 7px;bottom:6px;left:6px}
+ #settings{width:690px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+ #settings header{grid-column:1/-1;margin-bottom:2px}
+ #settings .options{grid-row:2/4;margin-bottom:0;gap:5px}
+ #settings .options button{height:32px;padding:6px 9px;font-size:12px;gap:6px}
+ #settings .choice{margin:0;font-size:12px}
+ #settings .choice button{padding:0 8px;font-size:12px}
+ #settings .help{grid-column:1/-1;font-size:10px;margin:0;padding-top:5px}#settings .help p+p{margin-top:1px}
+ #settings .resume{grid-column:1/-1;margin-top:0;height:37px}
+}
+@media (max-width:379px){
+ body.touch{--joy:94px;--w:11px}
+ body.touch #motion{grid-template-columns:51px 51px}
+ body.touch #motion button{height:52px;width:52px}
+ body.touch #interact{bottom:calc(var(--bottom) + 134px)}
+ body.touch #notice{bottom:calc(var(--bottom) + 189px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#mapbox footer[hidden]{display:none}
+#station.outings nav{gap:10px}
+#station.outings button{min-height:52px;gap:9px}
+#station.outings button b{color:#fff9e9;background:#af4e35;font-size:12px;border-radius:8px;width:46px;height:28px}
+#station.outings button+button b{background:#237463}
+#fromHall{font-size:13px;line-height:1.85;color:#5c7066;margin:20px 8px 0}
+@media (max-width:640px),(max-height:560px){
+ #mapbox header small{display:none}
+ #mapbox header h2{white-space:nowrap;font-size:18px}
+ #scope button{padding:0 7px}
+ #station.outings nav{gap:6px}
+ #station.outings button{gap:6px;min-height:41px;padding:4px 6px}
+ #station.outings button b{width:34px;height:23px;font-size:11px;border-radius:6px}
+ #station.outings button span{display:none}
+ #fromHall{font-size:12px;line-height:1.65;margin:11px 4px 0}
+ #fromHall br+br{display:none}
+}
+@media (max-width:377px){
+ #mapbox header>div:first-child{display:none}
+ #scope{margin-left:0;margin-right:auto}
+ #scope button{padding:0 8px}
+}
+@media(max-height:560px){
+ #station.outings nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #station.outings button{min-width:0;font-size:11px;gap:4px;letter-spacing:0}
+ #fromHall{font-size:11px}
+}
+.actGroup{display:flex;align-items:center;gap:8px}
+.actGroup [data-act=exit]{background:#152e2be6;color:var(--paper);border:var(--hairline)}
+#prompt{font-size:12px;letter-spacing:.04em;text-align:center;font-weight:560;white-space:nowrap;line-height:1.4;color:#fffef7;text-shadow:0 1px 1px #0a1815,0 0 4px #0b1916,0 0 15px #000}
+#floorInfo{font-size:13px;line-height:1.84;color:#506d64;margin:16px 9px 0}
+#district{letter-spacing:.07em;font-weight:600}
+#frameStats{font-variant-numeric:tabular-nums;font-weight:600;color:#2e5448}
+@media(min-width:760px){
+ body:not(.touch){--w:clamp(20px,2vw,38px);--panel:rgba(17,37,35,.86);--hairline:1px solid #f9f4dd38;--sun:#ffda91;--soft:none}
+ body:not(.touch) #hud{background:linear-gradient(165deg,#0a1c2680,transparent 20%),linear-gradient(0deg,#06151770,transparent min(24vh,202px))}
+ .brand-title h1{font-size:clamp(27px,2.22vw,42px);letter-spacing:.073em}
+ .seal svg{width:18px;height:18px}
+ .school{font-size:clamp(12px,.93vw,16px);margin-top:11px}
+ .school span{width:4px;height:4px;border-radius:50%}
+ #path{padding:14px 16px;border-radius:17px;min-width:217px}
+ #guideButtons{margin-top:11px}
+ #guideButtons button{height:34px;font-size:13px;gap:7px}
+ #guideButtons button:not(.accent){width:34px;border-radius:9px}
+ #placeRow button{margin-top:4px}
+ #toward{font-size:20px}
+ #guideTag{font-size:11px}
+ #tools button{width:35px;height:33px}
+ #tools{padding:4px 8px;gap:0}
+ #locator{top:calc(var(--top) + 57px);gap:6px}
+ #mini{width:clamp(125px,9.83vw,165px);height:clamp(125px,9.83vw,165px)}
+ #mini>span{width:29px;height:29px}
+ .where{font-size:12px;padding:4px 9px;gap:5px}
+ .where kbd{height:17px;min-width:17px;font-size:10px}
+ .keys{font-size:12px;gap:16px;text-shadow:0 1px 1px #071716cc,0 1px 4px #101916}
+ .keys kbd{font-weight:600;background:#152b29c4}
+ #motion button{border-radius:15px;height:46px;gap:7px;font-size:13px}
+ #motion svg{width:19px;height:19px}
+ #interact{bottom:calc(var(--bottom) + 64px)}
+ #interact button{height:42px;font-size:14px;font-weight:620;border-radius:12px}
+ #interact .accent{border:1px solid #fff6dc5c}
+ #interact .accent:hover{box-shadow:0 0 0 3px #ffdb8499,var(--depth)}
+ #interact [data-act=exit]:hover{background:#215646}
+ #notice:not(:empty){top:calc(var(--top) + 6px)}
+ #scope{gap:1px}
+ .dialog{border-radius:23px}
+ #station button{height:clamp(40px,5.14vh,61px)}
+ #station button:hover{color:#214535}
+ #settings{width:min(510px,100%)}
+ #settings header{margin-bottom:16px}
+ #settings .help{margin-top:15px;padding-top:11px}
+ #settings .resume{margin-top:14px}
+ #settings .choice{margin-top:10px}
+ #performance button{width:76px}
+ #settings .options button{height:42px}
+}
+@media(max-width:1030px) and (min-width:760px){
+ #interact{bottom:calc(var(--bottom) + 79px)}
+ #interact button{padding:0 12px}
+ #guideButtons button{font-size:12px}
+ #scope button{padding:0 10px}
+}
+@media(max-width:880px) and (min-width:760px){.keys span:nth-child(n+3){display:none}#interact{left:54%;bottom:calc(var(--bottom) + 59px)}#prompt{font-size:11px}}
+@media(max-width:759px){#prompt,#district,.school span{display:none}#floorInfo{font-size:11px;margin:7px 0}.actGroup{gap:4px}}
+body[data-zone=activity] #hud :is(#path,#motion,.keys),body[data-zone=inside] #motion{display:none}
+#nearTask{bottom:var(--bottom);right:var(--right);height:47px;border-radius:15px;padding:0 15px;background:#124839ec;border:1px solid #e6edce87;box-shadow:var(--depth);font-size:14px;color:#fffcf2;gap:10px;font-weight:590}
+body[data-zone=court] #nearTask{left:50%;right:auto;bottom:calc(var(--bottom) + 69px);transform:translateX(-50%)}
+#nearTask i{color:#fed98c}
+#nearTask:is(:hover,:focus-visible){background:#23634b}
+#task{width:min(361px,47vw);border:var(--hairline);background:#0f2825ed;border-radius:18px;padding:17px 19px 19px;box-shadow:var(--depth);left:var(--left);bottom:var(--bottom);letter-spacing:.02em}
+.taskTitle{display:flex;align-items:center;gap:9px}
+.taskTitle>i{width:7px;height:7px;display:block;background:var(--sun);border-radius:50%;box-shadow:0 0 0 4px #ebd79614}
+.taskTitle small{font-size:12px;color:var(--sun);font-weight:580;letter-spacing:.045em}
+.taskTitle button{font-size:12px;font-weight:500;margin-left:auto;gap:6px}
+#task h3{font-weight:640;font-size:18px;line-height:1.5;letter-spacing:.023em;margin:11px 0 0}
+#task p{font-weight:510;line-height:1.68;color:#fffbede0;margin-top:5px;font-size:13px}
+#task.achieved p{color:#bbf6ce}
+#choices{display:flex;gap:8px;flex-wrap:wrap}
+#choices:not(:empty){padding-top:15px}
+#choices button{background:#b0d4c324;font-size:13px;flex:1;height:36px;padding:0 11px;border-radius:8px;gap:8px;justify-content:flex-start}
+#task[data-kind=order] #choices button,#task[data-kind=study] #choices button:only-child{flex-basis:100%}
+#choices button:hover{color:#112e22;background:var(--sun)}
+#choices button:hover kbd{border-color:#112e2270}
+#choices button.tried{background:#af654978}
+body[data-zone=activity] #notice{max-width:47vw}
+@media(max-width:950px){#task{max-width:294px;padding:13px 15px}#task h3{font-size:15px}#choices button{font-size:12px}}
+#basket{left:var(--left);bottom:var(--bottom);background:#112923ef;box-shadow:var(--depth);border:var(--hairline);border-radius:18px;min-width:min(421px,92vw);padding:12px 18px 15px;letter-spacing:.025em}
+.shotHead,.positions{display:flex;align-items:center;gap:12px}
+.shotHead strong{font-size:19px;color:var(--sun);font-weight:660}
+.shotHead span,.shotHead button{font-size:12px}
+.shotHead button{margin-left:auto}
+#shoot{display:flex;width:100%;flex-direction:column;padding:9px 0 12px;gap:7px}
+#shoot:active{transform:none}
+#shoot strong{padding:1px 6px;font-size:14px;font-weight:570}
+#basket.made #throwHint{color:#8ff5bf}
+.strength{width:100%;height:13px;border-radius:9px;position:relative;display:block;background:#fbf8e934;overflow:hidden}
+.strength i{position:absolute;top:0;bottom:0;display:block}
+#power{transform-origin:left center;width:100%;background:#ffce72;left:0}
+#hitZone{border-inline:2px solid #bcffd2;background:#69d89696}
+.positions button{flex:1;border-radius:9px;height:33px;background:#c5d2c211;font-size:12px}
+.positions button.picked,.positions button:hover{background:#ffdaa0;color:#17342c}
+.positions button.picked kbd,.positions button:hover kbd{border-color:#1f372680}
+#expose{opacity:0;background:white;pointer-events:none;position:fixed;inset:0;z-index:4}
+#overlay:not([data-panel=album]) #roll,#overlay[data-panel=album] #settings,#overlay[data-panel=album] #mapbox,#roll.empty #rollView,#roll:not(.empty) #unshot{display:none}
+#roll{width:min(892px,100%,calc(103vh + 182px));padding:clamp(15px,2.1vw,24px);text-align:left;overflow:auto}
+#roll header{margin-bottom:16px}
+#roll.empty{width:min(460px,100%)}
+#unshot{text-align:center;display:grid;justify-items:center;background:#e9eee4;padding:36px 16px 25px;border-radius:18px;gap:14px}
+#unshot>i{display:flex;padding:16px;border:1px solid #bdcbbc;border-radius:50%;font-size:23px;color:#376d5c}
+#unshot h3{margin:0;font-size:21px;letter-spacing:.04em}
+#unshot p{color:#556b61}
+#unshot .resume{width:auto;margin-top:8px}
+#lightbox{position:relative;display:grid;place-items:center;background:#17281f;border-radius:12px;overflow:hidden}
+#still{max-height:52vh;max-width:100%;object-fit:contain;vertical-align:middle;display:block}
+#lightbox button{position:absolute;top:calc(50% - 21px);width:42px;height:42px;border-radius:50%;background:#0c271da3;border:var(--hairline);color:#fffdee}
+#lastPhoto{left:15px}#nextPhoto{right:15px}
+#lightbox button:hover{background:#0c271dea}
+#filmTitle{display:flex;gap:15px;align-items:center;margin:12px 0}
+#photoPlace{font-size:17px}
+#roll small,#roll .note{font-size:12px;letter-spacing:.052em;color:#657269}
+#roll .note{margin-top:17px}
+#download{margin-left:auto;display:flex;align-items:center;gap:6px;background:#265846;border-radius:9px;color:white;font-size:13px;padding:10px 14px;text-decoration:none;white-space:nowrap}
+#download:hover{background:#346c57}
+#negatives{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#negatives button{border-radius:7px;padding:3px;border:2px solid transparent;opacity:.7;aspect-ratio:1.676;overflow:hidden}
+#negatives button[aria-pressed=true],#negatives button:hover{border-color:#2b5e4f;opacity:1}
+#negatives img{display:block;width:100%;height:100%;border-radius:3px;object-fit:cover}
+@media(max-width:840px){#tools button[data-act=capture],#tools button[data-act=album]{display:none}}
+#lap{bottom:var(--bottom);left:var(--left);padding:16px 19px;color:#fff7e6;background:#102b24f0;box-shadow:var(--depth);border:var(--hairline);border-radius:17px;width:min(366px,calc(100% - 54px))}
+#lap>div{display:flex;align-items:center;gap:17px;justify-content:space-between}
+#lapDistance{font-size:17px;font-variant-numeric:tabular-nums}
+#lapLead{font-size:13px;color:#ffd381}
+#lap #lapGauge{height:6px;background:#ffffff29;border-radius:6px;margin:12px 0;overflow:hidden}
+#lapGauge b{height:100%;width:100%;background:#98ddb2;transform-origin:left}
+#lap.tired #lapGauge b{background:#f78968}
+#lapHelp{font-size:12px;color:#e9f1df}
+#lapHelp button{padding:4px 7px;border-radius:7px;background:#ffffff1f}
+#lapHelp kbd{margin-left:0}
+#hud:has(#lap:not([hidden])) :is(#path,#motion,.keys){display:none}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="运城学院新校区三维漫游"></canvas>
+<div id="intro"><div class="opening"><h1>GTA-运城学院</h1><span>新校区</span><i></i><small>正在载入校园，请稍候</small><button type="button" onclick="location.reload()">连接中断，点此重试</button></div></div>
+<main id="hud" aria-label="漫游控制">
+  <div class="brand"><div class="brand-title"><h1>GTA-运城学院</h1><span class="seal"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M4 24V4h20v20H8V8h12v12h-8v-8h4v4"/></svg></span></div>
+   <div class="school">新校区<span></span><strong id="district">南大门</strong></div>
+  </div>
+  <div id="tools">
+   <button data-act="audio" title="环境音" aria-label="环境音"><i data-icon="mute"></i></button>
+   <button data-act="view" title="切换视角 V" aria-label="切换视角"><i data-icon="eye"></i></button>
+   <button data-act="capture" title="拍下当前画面 C" aria-label="拍照"><i data-icon="camera"></i></button>
+   <button data-act="album" title="查看相册 L" aria-label="查看相册"><i data-icon="album"></i></button>
+   <button data-act="pause" title="暂停与设置 Esc" aria-label="暂停与设置"><i data-icon="pause"></i></button>
+  </div>
+  <div id="locator">
+   <button data-act="map" id="mini" aria-label="打开校园地图" title="校园地图 M"><canvas></canvas><span><i data-icon="map"></i></span></button>
+   <button class="where" data-act="map"><i data-icon="pin"></i><span id="place"></span><kbd>M</kbd></button>
+  </div>
+  <section id="lap" hidden>
+   <div><strong id="lapDistance">400 米</strong><span id="lapLead">准备</span></div>
+   <div id="lapGauge"><b></b></div><div id="lapHelp"><span>Shift 冲刺 · 松开恢复</span><button data-act="activity">结束 <kbd>空格</kbd></button></div>
+  </section>
+  <section id="path">
+   <div id="guideTag"><i data-icon="route"></i><span id="modeLabel">下一站</span><span id="progress"></span></div>
+   <div id="placeRow"><button data-act="map"><strong id="toward">王通楼</strong><small id="distance"></small></button></div>
+   <div id="guideButtons">
+    <button data-act="tour" class="accent" title="沿路线漫游 G"><i data-icon="play"></i><span>沿路走</span><kbd>G</kbd></button>
+    <button data-act="reverse" title="反向漫游" aria-label="反向漫游"><i data-icon="swap"></i></button>
+    <button data-act="pace" id="rate" title="调整步行速度 T">1×</button>
+   </div>
+  </section>
+  <div class="keys">
+   <span><kbd>W A S D</kbd>移动</span><span><kbd>Shift</kbd>跑步</span>
+   <span><kbd>拖动</kbd>环顾</span><span><kbd>M</kbd>地图</span><span><kbd>H</kbd>隐藏</span>
+  </div>
+  <div id="interact" hidden><div class="actGroup">
+   <button data-act="enter" class="accent"><i data-icon="door"></i><span></span><kbd>E</kbd></button>
+   <button data-act="exit" title="沿楼梯和走廊回到楼外 X"><i data-icon="out"></i>出楼<kbd>X</kbd></button>
+  </div><small id="prompt"></small></div>
+  <button id="nearTask" data-act="activity" hidden><i data-icon="play"></i><span></span><kbd>空格</kbd></button>
+  <section id="task" hidden>
+   <div class="taskTitle"><i></i><small></small><button data-act="activity" title="退出互动"><span>起身</span><kbd>空格</kbd></button></div>
+   <h3></h3><p></p>
+   <div id="choices"></div>
+  </section>
+  <section id="basket" hidden>
+   <div class="shotHead"><strong id="shotScore"></strong><span id="streak"></span><button data-act="activity" title="结束练习">离场 <kbd>Esc</kbd></button></div>
+   <button id="shoot"><strong id="throwHint"></strong><span class="strength"><i id="power"></i><i id="hitZone"></i></span></button>
+   <div class="positions"><button data-option="0"><kbd>1</kbd><span></span></button><button data-option="1"><kbd>2</kbd><span></span></button><button data-option="2"><kbd>3</kbd><span></span></button></div>
+  </section>
+  <div id="joystick" aria-label="移动摇杆"><div><b></b></div></div>
+  <div id="motion">
+   <button data-act="bike" title="自行车 B"><i data-icon="bike"></i><span>骑车</span><kbd>B</kbd></button>
+   <button data-act="car" title="汽车 F"><i data-icon="car"></i><span>汽车</span><kbd>F</kbd></button>
+   <button data-act="run" aria-label="切换跑步" id="run"><i data-icon="run"></i><span>跑步</span></button>
+   <button data-act="brake" aria-label="按住刹车" id="brake"><i data-icon="brake"></i><span>刹车</span><kbd>空格</kbd></button>
+  </div>
+  <div id="meter"><strong>0</strong> km/h</div>
+  <div id="teach"></div>
+</main>
+<div id="notice" role="status"></div>
+<button id="alert" hidden></button>
+<div id="expose" aria-hidden="true"></div>
+<div id="overlay" hidden>
+ <section id="roll" class="dialog empty" role="dialog" aria-label="校园相册">
+  <header><div><small>GTA-运城学院</small><h2>校园相册</h2></div><button data-act="close" aria-label="收起相册"><i data-icon="close"></i></button></header>
+  <div id="unshot"><i data-icon="camera"></i><h3>从喜欢的地方拍起</h3><p>按 C 拍照，照片会出现在二斋书桌前的墙上。</p><button class="resume" data-act="capture">拍下眼前的校园 <kbd>C</kbd></button></div>
+  <div id="rollView">
+   <div id="lightbox"><img id="still" alt=""><button id="lastPhoto" aria-label="上一张"><i data-icon="prev"></i></button><button id="nextPhoto" aria-label="下一张"><i data-icon="next"></i></button></div>
+   <div id="filmTitle"><strong id="photoPlace"></strong><small id="photoIndex"></small><a id="download" download><i data-icon="save"></i>保存照片</a></div>
+   <div id="negatives" aria-label="缩略图"></div>
+  </div>
+  <p class="note">本页暂存最近 6 张。喜欢的照片请在刷新或关闭前保存。</p>
+ </section>
+ <section id="settings" class="dialog" role="dialog" aria-label="漫游设置">
+  <header><div><small>GTA-运城学院</small><h2>暂停漫游</h2></div><button data-act="close" aria-label="返回游戏"><i data-icon="close"></i></button></header>
+  <div class="options">
+   <button data-act="map"><i data-icon="map"></i>校园地图<kbd>M</kbd></button>
+   <button data-act="view"><i data-icon="eye"></i><span>第三人称</span><kbd>V</kbd></button>
+   <button data-act="aerial"><i data-icon="aerial"></i><span>鸟瞰校园</span><kbd>O</kbd></button>
+   <button data-act="clean"><i data-icon="clean"></i>隐藏界面<kbd>H</kbd></button>
+   <button data-act="audio"><i data-icon="mute"></i><span>打开环境音</span></button>
+   <button data-act="recall"><i data-icon="recall"></i>找回汽车<kbd>R</kbd></button>
+   <button data-act="capture"><i data-icon="camera"></i>拍照<kbd>C</kbd></button>
+   <button data-act="album"><i data-icon="album"></i>相册<kbd>L</kbd></button>
+  </div>
+  <div class="choice" id="quality"><strong>模型加载</strong><div><button data-act="full">全校精细</button><button data-act="near">附近精细</button><button data-act="lite">轻量</button></div></div>
+  <div class="choice" id="performance"><strong>画面偏好</strong><div><button data-act="auto">自动</button><button data-act="smooth">流畅优先</button><button data-act="rich">画质优先</button></div></div>
+  <div class="choice" id="pace"><strong>步行速度</strong><div><button data-speed=".75">0.75</button><button data-speed="1">1×</button><button data-speed="1.5">1.5×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div></div>
+  <div class="help"><p id="manual"></p><p id="frameStats"></p><p id="loadLabel"></p><p>校园按公开资料绘制。二斋进门左转上楼，室内陈设为示意。<a href="credits.txt" target="_blank" rel="noopener">资料与署名</a></p></div>
+  <button data-act="close" class="resume"><i data-icon="play"></i>继续漫游</button>
+ </section>
+ <section id="mapbox" class="dialog" role="dialog" aria-label="校园地图">
+  <header><div><small>运城学院　/　新校区</small><h2>校园地图</h2></div><div id="scope" role="group" aria-label="地图范围"><button data-act="stops" aria-pressed="true">沿途八站</button><button data-act="inside" aria-pressed="false">走进楼内</button><button data-act="more" aria-pressed="false">更多地点</button><button data-act="outings" aria-pressed="false">二斋出发</button></div><button data-act="close" aria-label="关闭地图"><i data-icon="close"></i></button></header>
+  <div id="mapLayout">
+   <div id="mapView"><canvas id="plan" aria-label="点击编号直达"></canvas><span class="caption"><i data-icon="route"></i><span id="mapCaption">南大门至西门　约 2.86 公里</span></span></div>
+   <section id="station"><div>选择地点直达</div><nav></nav><p id="floorInfo" hidden>点编号可直接到楼里。<br>绿牌寝室可以进，门靠近后自动开。<br>按 X 沿原路回到楼外。</p><p id="fromHall" hidden>走出南风二斋，左转沿羽毛球场外侧到跑道，右转沿西区生活路进食堂。<br><br>途中可以自由走动，到站后可原路返回。</p></section>
+  </div>
+  <footer><button data-act="reverse"><i data-icon="swap"></i>反向漫游</button><button class="resume" data-act="tour"><i data-icon="play"></i><span>从当前位置出发</span></button></footer>
+ </section>
+</div>
+<script>window.campusRevision="b0328971caa3";</script><script defer src="assets/walk-dbeb7e7e1c98.js" onerror="document.getElementById('intro').className='retry'"></script>
+</body></html>
