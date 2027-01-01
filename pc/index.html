@@ -768,6 +768,99 @@ body:has(#task[data-kind=goods]:not([hidden])) #locator{display:none}
  #task[data-kind=goods]{left:50%;transform:translateX(-50%);max-width:423px;width:64vw}
  #task[data-kind=goods] p{display:none}
 }
+
+#garageCamera{display:flex;align-items:center;gap:19px}
+#garage #garageCamera button{padding:0 3px}
+#garageCamera button~button:before{content:"";height:16px;border-left:1px solid #ffffff45;margin-right:12px}
+@media(max-width:985px){#garageCamera button kbd,#garageCamera button~button:before{display:none}#garageCamera{gap:6px}}
+@media(max-width:733px){#garageCamera button{font-size:12px;gap:4px}#garage #garageCamera button.shutter{font-size:0}#garageCamera i{width:16px;height:16px}}
+body[data-menu=group] #hud,#overlay:not([data-panel=group]) #group,#overlay[data-panel=group]>:not(#group),body[data-flat="1"] #roll [data-act=group]{display:none}
+#pastimes .goGroup{color:#283a2d;background:#f4d596;font-weight:640;gap:5px}
+#pastimes .goGroup:hover{background:#f0ca7d}
+#pastimes .goGroup i,#roll .note i{width:15px;height:15px}
+#roll .note button{margin-right:13px;padding:5px 10px;background:#eceadd;color:#2a503f}
+#overlay[data-panel=group]{padding:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-menu=group] #notice{z-index:9;top:calc(var(--top) + 52px)}
+#group{position:absolute;inset:0;isolation:isolate;background:linear-gradient(180deg,#102620b3,#10262013 22%,transparent 38% 64%,#101c1d22 73%,#0e2022d9);color:#fffdf7}
+#focusPlane{position:absolute;inset:0;z-index:-1;cursor:grab;touch-action:none}
+#focusPlane:active{cursor:grabbing}
+#group :is(header,footer,nav,#tailor>div,#triggers>div,#lastFrame a,#lastFrame span,#exposure){display:flex;align-items:center}
+#group header,#group footer{position:absolute;left:var(--left);right:var(--right);justify-content:space-between;pointer-events:none}
+#group :is(button,nav,a){pointer-events:auto}
+#group header{top:var(--top);min-height:44px}
+#group button{font-weight:590}
+#group header>button,#shuffle,#lastFrame a{gap:6px;height:40px;text-shadow:var(--silk)}
+#group button:not([aria-pressed=true]):hover,#lastFrame a:hover{color:var(--sun)}
+#group nav,#exposure{gap:2px;background:#122925a8;border:1px solid #ffffff52;backdrop-filter:blur(19px);box-shadow:var(--depth);padding:4px;border-radius:29px}
+#scenes,#triggers,#exposure{position:absolute;left:50%;transform:translateX(-50%)}
+#group nav button{padding:0 clamp(10px,1.036vw,19px);min-height:35px;border-radius:24px;font-size:13px}
+#group button[aria-pressed=true]{color:#142e29;background:#fff8e6}
+#classTitle{position:absolute;left:var(--left);top:calc(var(--top) + 76px);text-shadow:var(--silk);pointer-events:none}
+#classTitle small{letter-spacing:.19em;font-size:13px;font-weight:600}
+#classTitle small:before{content:"";display:inline-block;background:var(--sun);height:9px;width:9px;border-radius:10px;margin-right:9px}
+#classTitle h2{font-weight:650;font-size:clamp(25px,2.4vw,43px);margin:2px 0;letter-spacing:.025em}
+#group #exposure{top:calc(var(--top) + 57px);left:auto;right:var(--right);transform:none;gap:8px;padding:6px 14px;font-size:12px}
+#exposure i{width:8px;height:8px;background:var(--sun);border-radius:50%}
+#group footer{bottom:clamp(17px,3.02vh,34px);min-height:94px;align-items:flex-end}
+#tailor>div{gap:16px;margin-bottom:8px}
+#tailor nav button{padding:0 15px}
+#classSize{width:max-content}
+#classSize button{min-width:56px}
+#triggers{text-align:center}
+#triggers>div{justify-content:center;gap:14px}
+#triggers small{display:block;margin-top:10px;color:#faf8eee1;font-size:12px;text-shadow:var(--silk);letter-spacing:.047em}
+#group .takeFrame{width:56px;height:56px;color:#193931;background:#fff9eb;box-shadow:0 0 0 3px #18322b6b,0 0 0 6px #fff8eaf2,0 5px 21px #0003;border-radius:50%}
+#group .takeFrame:hover{color:#235446;background:#fff}
+#triggers .takeFrame i{width:27px;height:27px}
+#triggers #toss{height:45px;color:#182f2b;background:#ffdb95;border-radius:26px;padding:0 21px;font-size:14px;margin-left:5px}
+#triggers #toss:hover{background:#ffe6b6}
+#toss kbd{color:#675434;background:#0000000c;border-color:#63481d4a}
+#lastFrame button{display:flex;justify-content:flex-end;gap:13px;text-shadow:var(--silk)}
+#lastFrame img{width:96px;height:60px;object-fit:cover;border:3px solid #fff8e2;border-radius:4px;transform:rotate(-4deg);box-shadow:0 6px 17px #0006}
+#lastFrame span{gap:5px}
+#lastFrame a{justify-content:flex-end;font-size:13px;color:var(--paper);text-decoration:none}
+#lastFrame i,#tailor i{width:17px;height:17px}
+@media(max-width:1100px){
+ #scenes button{padding:0 9px;font-size:12px}
+ #group footer{font-size:13px}
+ #classSize button{min-width:48px}
+ #tailor nav button{padding:0 12px}
+}
+@media(max-width:905px){
+ #group{--left:17px;--right:17px}
+ #group header{font-size:12px}
+ #group header>button{gap:3px}
+ #group [data-act=gallery] span,#group .goBack{font-size:0}
+ #group nav button{padding:0 9px;font-size:12px}
+ #group #toss{padding:0 14px}
+ #lastFrame img{width:66px;height:46px}
+ #lastFrame button{gap:8px}
+ #group :is(button,a) kbd{display:none}
+ #shuffle{font-size:12px}
+}
+@media(max-height:700px){
+ #group{--top:14px;--bottom:14px}
+ #classTitle{top:66px}
+ #group footer{min-height:74px;bottom:9px}
+ #triggers small{display:none}
+ #group .takeFrame{margin-bottom:7px;width:49px;height:49px}
+ #tailor>div{margin-bottom:4px}
+ #group nav button{min-height:30px}
+}
+@media(max-width:700px){
+ #scenes{display:grid!important;grid-template-columns:repeat(4,1fr);border-radius:17px!important}
+ #classTitle{display:none}
+ #group header{top:26px}
+ #group footer{bottom:14px}
+ #group #tailor>div{gap:4px}
+ #group #tailor nav button{padding:0 7px;min-width:33px}
+ #group #tailor nav{gap:0}
+ #group #shuffle{font-size:0;gap:0}
+ #lastFrame img{display:none}
+ #group #toss{font-size:12px;padding:0 12px;margin:0}
+ #group #triggers>div{gap:10px}
+ #group #triggers{left:55%}
+}
 </style>
 </head>
 <body>
@@ -912,6 +1005,7 @@ body:has(#task[data-kind=goods]:not([hidden])) #locator{display:none}
   <div class="stampHeading"><h3>取景手账 <small id="stampCount"></small></h3><button id="downloadSheet"><i data-icon="save"></i>保存拼图</button></div>
   <div id="postmarkRow"></div>
   <div id="pastimes"><button class="goMarket" data-act="errand"><i data-icon="bag"></i>顺路帮带 <b id="errandCount"></b></button>
+   <button class="goGroup" data-act="group"><i data-icon="camera"></i>同学合影 <kbd>U</kbd></button>
    <button data-event="court">练投篮</button><button data-event="track">跑 400 米</button>
    <button data-event="classroom">听课答题</button><button data-event="reading">看书</button><button data-event="window">点餐</button><button data-event="bedroom">回寝室</button>
   </div>
@@ -922,12 +1016,37 @@ body:has(#task[data-kind=goods]:not([hidden])) #locator{display:none}
   <img id="cardPhoto" alt="从西门回望校园的明信片">
   <footer><span id="cardMessage"></span><button data-act="garage">去车库</button><a id="downloadCard" download="GTA-运城学院-南风来信.jpg"><i data-icon="save"></i>保存明信片</a></footer>
  </section>
+ <section id="group" role="dialog" aria-label="同学合影">
+  <div id="focusPlane"></div>
+  <header>
+   <button class="goBack" data-act="close"><i data-icon="prev"></i>返回校园</button>
+   <nav id="scenes" aria-label="选择拍照地点"></nav>
+   <button data-act="gallery" title="前往综合服务楼看照片"><span>看照片墙</span><i data-icon="arrow"></i></button>
+  </header>
+  <div id="classTitle"><small>同学合影</small><h2></h2></div>
+  <div id="exposure"><i></i><span></span></div>
+  <footer>
+   <div id="tailor">
+    <div><nav><button data-suit="1">学士服</button><button data-suit="0">便装</button></nav><button id="shuffle"><i data-icon="turntable"></i>换同学</button></div>
+    <nav id="classSize" aria-label="人数"></nav>
+   </div>
+   <div id="triggers">
+    <div><button class="takeFrame" data-act="capture" aria-label="拍摄一张照片" title="拍照 C"><i data-icon="camera"></i></button>
+    <button id="toss"><span>抛帽抓拍</span><kbd>空格</kbd></button></div>
+    <small>拖动调整视角　滚轮缩放　双击复位</small>
+   </div>
+   <div id="lastFrame">
+    <button data-act="album" title="打开校园相册"><img alt="最新一张" hidden><span><i data-icon="album"></i>相册 <kbd>L</kbd></span></button>
+    <a id="saveFrame" hidden download><i data-icon="save"></i>保存原图</a>
+   </div>
+  </footer>
+ </section>
  <section id="garage" aria-label="校园车库">
   <div id="orbit"></div>
   <header>
    <button class="goBack" data-act="close"><i data-icon="prev"></i>返回校园</button>
    <nav><button data-type="car"><i data-icon="car"></i>跑车</button><button data-type="bike"><i data-icon="bike"></i>公路车</button></nav>
-   <button class="shutter" data-act="capture"><i data-icon="camera"></i>拍照<kbd>C</kbd></button>
+   <div id="garageCamera"><button data-act="group"><i data-icon="album"></i>人车合影<kbd>U</kbd></button><button class="shutter" data-act="capture"><i data-icon="camera"></i>拍照<kbd>C</kbd></button></div>
   </header>
   <div id="product"><small><span id="bodyType"></span></small>
    <h2><span id="modelTag"></span> <em id="modelSeries"></em></h2>
@@ -952,7 +1071,7 @@ body:has(#task[data-kind=goods]:not([hidden])) #locator{display:none}
    <div id="filmTitle"><strong id="photoPlace"></strong><small id="photoIndex"></small><a id="download" download><i data-icon="save"></i>保存照片</a></div>
    <div id="negatives" aria-label="缩略图"></div>
   </div>
-  <p class="note">本页暂存最近 6 张。喜欢的照片请在刷新或关闭前保存。</p>
+  <p class="note"><button data-act="group">同学合影 <kbd>U</kbd></button>本页暂存最近 6 张。喜欢的照片请在刷新或关闭前保存。</p>
  </section>
  <section id="settings" class="dialog" role="dialog" aria-label="漫游设置">
   <header><div><small>GTA-运城学院</small><h2>暂停漫游</h2></div><button data-act="close" aria-label="返回游戏"><i data-icon="close"></i></button></header>
@@ -981,5 +1100,5 @@ body:has(#task[data-kind=goods]:not([hidden])) #locator{display:none}
   <footer><button data-act="reverse"><i data-icon="swap"></i>反向漫游</button><button class="resume" data-act="tour"><i data-icon="play"></i><span>从当前位置出发</span></button></footer>
  </section>
 </div>
-<script>window.campusRevision="2aec82b2bf64";</script><script defer src="assets/walk-b54ba8fdc2f4.js" onerror="document.getElementById('intro').className='retry'"></script>
+<script>window.campusRevision="3a36d56dda48";</script><script defer src="assets/walk-2a41c7f6c1cf.js" onerror="document.getElementById('intro').className='retry'"></script>
 </body></html>
