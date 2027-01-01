@@ -353,6 +353,15 @@ body.touch #interact button{font-size:12px;height:40px;padding:0 12px}
  #performance button{width:76px}
  #settings .options button{height:42px}
 }
+@media(min-width:760px) and (max-height:659px){
+ #mapbox{padding:16px 22px}
+ #mapbox header{margin-bottom:10px}
+ #mapbox header small{display:none}
+ #mapbox footer{margin-top:10px}
+ #mapbox footer .resume{height:38px}
+ #station:not(.outings) button{height:clamp(31px,6.05vh,39px)}
+ #mapView{min-height:clamp(148px,53vh,337px)}
+}
 @media(max-width:1030px) and (min-width:760px){
  #interact{bottom:calc(var(--bottom) + 79px)}
  #interact button{padding:0 12px}
@@ -707,6 +716,58 @@ body:not([data-challenge=park],[data-challenge=slalom]) #eventKeys{display:none}
  #letterHud{width:183px;top:calc(var(--top) + 62px)}
  #letterCount{font-size:10px}
 }
+
+#pastimes{flex-wrap:wrap}
+#pastimes .goMarket{background:#1b584c;color:#fff7df;font-weight:600;gap:8px;letter-spacing:.02em}
+#pastimes .goMarket:hover{background:#256e5f}
+.goMarket svg{width:16px;height:16px}
+.goMarket b{font:600 11px Arial;color:#fcd782}
+body[data-errand] #hud :is(#path,.keys,#interact){display:none}
+#bagHud{top:calc(var(--top) + 86px);left:var(--left);width:278px;padding:15px 17px;color:var(--paper);border:var(--hairline);background:#102a27eb;border-radius:18px;backdrop-filter:var(--soft);box-shadow:var(--depth);display:grid;gap:10px;pointer-events:auto}
+#bagPair,#bagGoal,#bagItems li{display:flex;align-items:center;gap:9px}
+#bagPair strong{font-weight:610;font-size:19px;letter-spacing:.015em}
+#bagPair span,#bagDistance{margin-left:auto;font-size:12px;color:#e4e9df}
+#bagHud p{font-size:13px;line-height:1.6;margin:0;color:#e3e5dc}
+#bagHud ul{display:grid;gap:5px;list-style:none;margin:0;padding:9px 0;border-block:1px dashed #ebefda33}
+#bagItems li{font-size:14px;line-height:1.4}
+#bagItems li i{font:600 11px Arial;color:#183b31;background:#eadcba;border-radius:4px;width:20px;height:18px}
+#bagItems .inBag{color:#b6c3b5;text-decoration:line-through}
+#bagItems .inBag i{background:#b2e5bb}
+#bagGoal{font-size:14px;color:var(--sun)}
+#bagGoal b{font-weight:550}
+#bagNeedle svg{width:17px;height:17px}
+#bagTip,#bagScore{font-size:12px;line-height:1.55;color:#ebe4d4}
+#bagScore{color:#ffe396}
+#bagGuide,#anotherRun{justify-self:start;border-radius:18px;font-size:12px;gap:9px;padding:7px 10px 7px 13px;color:#233d39;background:var(--sun);font-weight:600}
+#bagGuide:hover,#anotherRun:hover{background:#ffeabc}
+#bagGuide kbd{color:#233c36;background:#183b2914;height:16px;min-width:16px;font-size:10px}
+#anotherRun svg{width:15px;height:15px}
+body[data-errand=done] #bagTip{font-size:14px}
+body[data-errand]:has(#task:not([hidden])) #bagHud :is(#bagMessage,#bagTip,#bagGuide,#bagGoal){display:none}
+body[data-errand=road] #bagHud #bagItems,body[data-errand=road] #bagHud #bagMessage{display:none}
+#task:is([data-kind=goods],[data-kind=commission]){width:min(368px,56vw)}
+@media(max-height:760px),(max-width:1000px){
+ #bagHud{width:234px;padding:11px 14px;top:calc(var(--top) + 72px);gap:6px}
+ #bagHud ul{padding:6px 0;gap:3px}
+ #bagPair strong{font-size:16px}
+ #bagHud p,#bagItems li{font-size:12px}
+}
+@media(max-height:560px){
+ #bagHud{top:calc(var(--top) + 56px)}
+ #bagHud #bagMessage{display:none}
+ body[data-errand]:has(#task:not([hidden])) #bagHud{top:calc(var(--top) + 52px);left:auto;right:var(--left)}
+ body[data-errand]:has(#task:not([hidden])) #locator{display:none}
+}
+body:has(#task[data-kind=goods]:not([hidden])) #bagHud{display:none}
+body:has(#task[data-kind=goods]:not([hidden])) #locator{display:none}
+#task[data-kind=goods]{bottom:calc(var(--bottom) + 1px);padding:13px 16px}
+#task[data-kind=goods] h3{font-size:16px;margin-top:5px}
+#task[data-kind=goods] #choices{margin-top:8px}
+#task[data-kind=goods] p{margin-top:2px}
+@media(max-height:680px){
+ #task[data-kind=goods]{left:50%;transform:translateX(-50%);max-width:423px;width:64vw}
+ #task[data-kind=goods] p{display:none}
+}
 </style>
 </head>
 <body>
@@ -738,7 +799,16 @@ body:not([data-challenge=park],[data-challenge=slalom]) #eventKeys{display:none}
    <div id="letterWays"><button data-act="letterWalk" class="accent"><span id="letterWalkTitle"></span><kbd>N</kbd></button>
     <button data-act="letterJump"><span id="letterJumpTitle"></span><kbd>Y</kbd></button></div>
   </section>
-  <section id="rallyHud" hidden>
+  <section id="bagHud" hidden aria-label="顺路帮带">
+   <div class="letterTop"><i data-icon="bag"></i>顺路帮带<small id="bagMeta"></small><button data-act="abandon" title="结束这次帮带" aria-label="结束帮带"><i data-icon="close"></i></button></div>
+   <div id="bagPair"><strong id="bagTitle"></strong><span id="bagWho"></span></div>
+   <p id="bagMessage"></p><ul id="bagItems"></ul>
+   <div id="bagGoal"><i id="bagNeedle" data-icon="direction"></i><b id="bagNext"></b><span id="bagDistance"></span></div>
+   <small id="bagTip"></small><small id="bagScore" hidden></small>
+   <button id="bagGuide" data-act="letterWalk"><span id="bagGuideText"></span><kbd>N</kbd></button>
+   <button id="anotherRun" data-act="errand" hidden>再帮一位同学<i data-icon="arrow"></i></button>
+  </section>
+  <section id="rallyHud"  hidden>
    <div class="eventLine"><strong id="eventTitle"></strong><span id="eventCount"></span></div>
    <div class="eventLine"><b id="eventValue"></b><span id="compassCue"><i data-icon="nav"></i></span></div>
    <div id="eventCells"></div>
@@ -841,7 +911,7 @@ body:not([data-challenge=park],[data-challenge=slalom]) #eventKeys{display:none}
   </div>
   <div class="stampHeading"><h3>取景手账 <small id="stampCount"></small></h3><button id="downloadSheet"><i data-icon="save"></i>保存拼图</button></div>
   <div id="postmarkRow"></div>
-  <div id="pastimes"><span>去校园里</span>
+  <div id="pastimes"><button class="goMarket" data-act="errand"><i data-icon="bag"></i>顺路帮带 <b id="errandCount"></b></button>
    <button data-event="court">练投篮</button><button data-event="track">跑 400 米</button>
    <button data-event="classroom">听课答题</button><button data-event="reading">看书</button><button data-event="window">点餐</button><button data-event="bedroom">回寝室</button>
   </div>
@@ -911,5 +981,5 @@ body:not([data-challenge=park],[data-challenge=slalom]) #eventKeys{display:none}
   <footer><button data-act="reverse"><i data-icon="swap"></i>反向漫游</button><button class="resume" data-act="tour"><i data-icon="play"></i><span>从当前位置出发</span></button></footer>
  </section>
 </div>
-<script>window.campusRevision="227cb4562d84";</script><script defer src="assets/walk-49a433a27ef3.js" onerror="document.getElementById('intro').className='retry'"></script>
+<script>window.campusRevision="5eee553355c3";</script><script defer src="assets/walk-e286779df95d.js" onerror="document.getElementById('intro').className='retry'"></script>
 </body></html>
