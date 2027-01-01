@@ -7,7 +7,7 @@
 <meta name="description" content="GTA-运城学院。从南大门走过王通楼、子夏楼和南风公寓，一路到西门。">
 <title>GTA-运城学院</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect fill='%239c4332' width='40' height='40' rx='7'/%3E%3Cpath stroke='%23fff1d9' d='M7 34V6h26v27H13V12h14v15h-8v-9' fill='none' stroke-width='3'/%3E%3C/svg%3E">
-<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<link rel="preload" as="script" href="assets/walk-12821e149628.js"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
  color-scheme:light;
  --paper:#fff9e9;--ink:#1b352e;--dark:#0e211fd6;--sun:#ffda8c;--sun2:#f7c673;
@@ -55,6 +55,11 @@ body[data-ready="1"] #intro{opacity:0}
 .seal{background:#a44231ee;border-radius:4px;color:#fff0d7;box-shadow:0 1px 3px #71281c4a;transform:rotate(-3deg);padding:1.1px}
 .seal svg{width:23px;height:23px}
 .school{letter-spacing:.224em;margin:9px 0 0 .16em;font-size:13px;font-weight:580;line-height:1}
+#loadingArt{display:inline-flex;margin-top:11px;align-items:center;gap:7px;font-size:12px;letter-spacing:.08em;padding:5px 9px;border-radius:4px;background:#12261e9c;color:#fafff9}
+#loadingArt[hidden]{display:none}
+#loadingArt:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #fff7;border-right-color:var(--sun);border-top-color:var(--sun);animation:artTurn 1.3s linear infinite}
+@keyframes artTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#loadingArt:before{animation:none}}
 .school span{width:3px;height:3px;border-radius:50%;background:var(--sun);margin:0 .78em}
 .day{left:50%;top:calc(var(--top) + 3px);transform:translateX(-50%);text-shadow:var(--silk);gap:11px;font-size:14px;letter-spacing:.087em;font-weight:580}
 .day b{height:11px;width:1px;background:#fff8dd8a}
@@ -316,7 +321,12 @@ body.touch #interact button{font-size:12px;height:40px;padding:0 12px}
  .brand-title h1{font-size:clamp(27px,2.22vw,42px);letter-spacing:.073em}
  .seal svg{width:18px;height:18px}
  .school{font-size:clamp(12px,.93vw,16px);margin-top:11px}
- .school span{width:4px;height:4px;border-radius:50%}
+ #loadingArt{display:inline-flex;margin-top:11px;align-items:center;gap:7px;font-size:12px;letter-spacing:.08em;padding:5px 9px;border-radius:4px;background:#12261e9c;color:#fafff9}
+#loadingArt[hidden]{display:none}
+#loadingArt:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #fff7;border-right-color:var(--sun);border-top-color:var(--sun);animation:artTurn 1.3s linear infinite}
+@keyframes artTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#loadingArt:before{animation:none}}
+.school span{width:4px;height:4px;border-radius:50%}
  #path{padding:14px 16px;border-radius:17px;min-width:217px}
  #guideButtons{margin-top:11px}
  #guideButtons button{height:34px;font-size:13px;gap:7px}
@@ -369,7 +379,12 @@ body.touch #interact button{font-size:12px;height:40px;padding:0 12px}
  #scope button{padding:0 10px}
 }
 @media(max-width:880px) and (min-width:760px){.keys span:nth-child(n+3){display:none}#interact{left:54%;bottom:calc(var(--bottom) + 59px)}#prompt{font-size:11px}}
-@media(max-width:759px){#prompt,#district,.school span{display:none}#floorInfo{font-size:11px;margin:7px 0}.actGroup{gap:4px}}
+@media(max-width:759px){#prompt,#district,#loadingArt{display:inline-flex;margin-top:11px;align-items:center;gap:7px;font-size:12px;letter-spacing:.08em;padding:5px 9px;border-radius:4px;background:#12261e9c;color:#fafff9}
+#loadingArt[hidden]{display:none}
+#loadingArt:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #fff7;border-right-color:var(--sun);border-top-color:var(--sun);animation:artTurn 1.3s linear infinite}
+@keyframes artTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#loadingArt:before{animation:none}}
+.school span{display:none}#floorInfo{font-size:11px;margin:7px 0}.actGroup{gap:4px}}
 body.serving:not(.touch) #hud :is(.keys,#path){display:none}
 body.serving:not(.touch) #hud #interact{left:var(--left);bottom:var(--bottom);transform:none;align-items:flex-start}
 body.serving:not(.touch) #interact .hint,body.serving:not(.touch) #interact small{display:none}
@@ -926,6 +941,7 @@ body[data-menu] #pingHud{visibility:hidden}
 <main id="hud" aria-label="漫游控制">
   <div class="brand"><div class="brand-title"><h1>GTA-运城学院</h1><span class="seal"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M4 24V4h20v20H8V8h12v12h-8v-8h4v4"/></svg></span></div>
    <div class="school">新校区<span></span><strong id="district">南大门</strong></div>
+   <span id="loadingArt" role="status" hidden></span>
   </div>
   <div id="club">
    <button data-act="journal" title="校园挑战 J"><i data-icon="flag"></i><span>挑战</span><kbd>J</kbd></button>
@@ -1181,5 +1197,5 @@ body[data-menu] #pingHud{visibility:hidden}
   <footer><button data-act="reverse"><i data-icon="swap"></i>反向漫游</button><button class="resume" data-act="tour"><i data-icon="play"></i><span>从当前位置出发</span></button></footer>
  </section>
 </div>
-<script>window.campusRevision="819cafdb7ee9";</script><script defer src="assets/walk-039f076a9a07.js" onerror="document.getElementById('intro').className='retry'"></script>
+<script>window.campusRevision="3e267aff949c";</script><script defer src="assets/walk-12821e149628.js" onerror="document.getElementById('intro').className='retry'"></script>
 </body></html>
