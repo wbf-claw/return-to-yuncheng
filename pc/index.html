@@ -861,6 +861,63 @@ body[data-menu=group] #notice{z-index:9;top:calc(var(--top) + 52px)}
  #group #triggers>div{gap:10px}
  #group #triggers{left:55%}
 }
+
+#pastimes .pingGo{font-weight:640;background:#d0e1ed;color:#1b4760}
+#pastimes .pingGo[data-event=westpong]{background:#cfe5df;color:#205e50}
+#pastimes .pingGo:hover{background:#bddceb}
+.ping #hud{display:none}
+.ping #world{cursor:crosshair}
+#pingHud{position:fixed;inset:0;pointer-events:none;z-index:2;background:linear-gradient(#0a152548,transparent 19%,transparent 73%,#0813289c);color:#fffbed;--club:#101e33e8;--mint:#9ef4c9;--yellow:#ffda8c}
+#pingHud button{pointer-events:auto}
+#pingHud kbd{display:inline-flex;align-items:center;justify-content:center;font:580 11px/1.2 system-ui;min-width:19px;padding:3px 5px;background:#ffffff1e;border:1px solid #ffffff35;box-shadow:0 1px 0 #12121a33;border-radius:5px;color:inherit}
+#pingBoard,#pingTools button,#pingControl,#pingLevels,#pingStrike{border:1px solid #ffffff29;background:var(--club);box-shadow:0 5px 23px #050f262f;backdrop-filter:blur(14px)}
+#pingBoard{position:absolute;top:var(--top);left:var(--left);width:212px;border-radius:15px;padding:13px 16px 12px}
+#pingBoard>div,#pingRound>div{display:flex;align-items:center;justify-content:space-between}
+.pingKicker{font-weight:640;font-size:12px;letter-spacing:.061em}
+.pingKicker b{background:#94cfcf22;color:#b4e3eb;font-weight:550;padding:2px 8px;border-radius:6px}
+#pingRound{margin:8px 0 6px;font-weight:600;gap:12px}
+#pingRound>div{flex-direction:row-reverse;gap:8px;font-size:13px;position:relative}
+#pingRound>div+div{flex-direction:row}
+#pingRound strong{font:650 36px/1.2 ui-rounded,system-ui;font-variant-numeric:tabular-nums;color:white}
+#pingRound>div:first-child strong{color:var(--yellow)}
+#pingRound[data-server="1"]>div:first-child:before,#pingRound[data-server="-1"]>div:last-child:before{content:"";width:7px;height:7px;border-radius:50%;background:#fff0b9;box-shadow:0 0 9px #f9db89a3}
+.pingSummary{color:#bdcbd3;border-top:1px solid #cedae42e;font-size:12px;letter-spacing:.018em;padding-top:9px}
+.pingSummary b{color:white;font-variant-numeric:tabular-nums}
+#pingTools{position:absolute;top:var(--top);right:var(--right);display:flex;align-items:center;gap:8px}
+#pingTools button{height:37px;min-width:37px;border-radius:10px}
+#pingTools button:last-child{padding:0 13px;font-size:13px}
+#pingTools button:hover{background:#233d50}
+#pingTools svg{width:17px;height:17px}
+#pingLevels{position:absolute;left:var(--left);top:calc(var(--top) + 153px);padding:4px;display:flex;gap:3px;border-radius:13px}
+#pingLevels button{padding:7px 8px;font-size:12px;gap:5px}
+#pingLevels button[aria-pressed=true]{color:#0b2b2a;background:var(--mint);font-weight:680}
+#pingLevels button:hover:not([aria-pressed=true]){background:#ffffff1e}
+#pingLevels button[aria-pressed=true] kbd,#pingStrike.timely kbd,#pingResult button:first-of-type kbd{background:#111f2014;border-color:#111f2026}
+#pingBottom{position:absolute;bottom:max(23px,var(--bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+#pingStrike{min-width:226px;min-height:49px;padding:11px 20px;gap:12px;border-radius:14px;background:#122539ef}
+#pingStrike.timely{background:var(--mint);color:#0e3129;border-color:var(--mint);box-shadow:0 0 36px #82eeb875,0 6px 26px #0d181758}
+#pingAction{font-size:16px;font-weight:690;letter-spacing:.05em}
+#pingWay{padding-left:11px;border-left:1px solid #9db0b67e;font-size:12px;opacity:.86}
+#pingGuide{font-size:13px;font-weight:600;white-space:nowrap;letter-spacing:.028em;text-shadow:0 2px 5px #0f131a,0 1px 8px #0e1f25}
+#pingLane{position:absolute;bottom:calc(100% + 17px);height:10px;width:249px;border-radius:9px;background:#192839ed;box-shadow:0 0 0 3px #131728d4}
+#pingLane i{display:block;border-radius:7px;position:absolute;inset:0 0 0 var(--start);background:#41cf85}
+#pingLane:after,#pingMark{content:"";position:absolute;width:4px;border-radius:3px;height:18px;top:-4px;left:var(--sweet);background:#ffdf78;box-shadow:0 0 6px #70532175}
+#pingMark{width:14px;height:14px;top:-2px;left:0;transform:translateX(-50%);border-radius:50%;background:white;box-shadow:0 2px 4px #102f41a3;z-index:1}
+#pingControl{position:absolute;left:var(--left);bottom:var(--bottom);display:flex;align-items:center;gap:15px;border-radius:11px;font-size:12px;padding:11px 14px}
+#pingControl kbd{margin-right:2px}
+#pingResult{display:none;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid #fff4;border-radius:22px;background:#132638f2;backdrop-filter:blur(18px);box-shadow:0 9px 65px #05193461;padding:29px 41px 32px;text-align:center}
+#pingResult>span{color:var(--mint);font-size:12px;letter-spacing:.09em}
+#pingResult h2{margin:9px 0 0;font-weight:670;font-size:24px}
+#pingScore{font:720 54px/1.47 system-ui;color:var(--yellow);font-variant-numeric:tabular-nums}
+#pingStats{margin:1px 0 23px;color:#d2deda;white-space:nowrap}
+#pingResult button{font-size:13px;background:#ffffff1f;padding:11px 14px}
+#pingResult button:first-of-type{background:var(--mint);color:#0b2b2a;margin-right:8px;font-weight:650}
+#pingHud[data-phase=finished] #pingResult{display:block}
+#pingHud[data-phase=finished] :is(#pingBottom,#pingControl){display:none}
+body[data-menu] #pingHud{visibility:hidden}
+@media(max-width:1010px){#pingControl{flex-direction:column;gap:5px;align-items:start;bottom:calc(var(--bottom) + 40px)}#pingBoard{width:187px}}
+@media(max-width:760px){#pingControl{display:none}#pingHud{--top:12px;--left:12px;--right:12px}#pingTools button kbd{display:none}#pingGuide{white-space:normal;width:85vw}#pingLevels{top:calc(var(--top) + 136px)}#pingLevels kbd{display:none}#pingBoard{padding:8px 11px;width:156px}.pingKicker{font-size:10px}#pingTools{gap:4px}#pingTools button{min-width:31px;height:31px}}
+@media(max-height:500px){#pingControl{display:none}#pingBottom{bottom:8px}#pingBoard,#pingLevels{transform:scale(.77);transform-origin:top left}#pingLevels{top:calc(var(--top) + 121px)}#pingResult{transform:translate(-50%,-50%) scale(.86)}}
 </style>
 </head>
 <body>
@@ -973,6 +1030,30 @@ body[data-menu=group] #notice{z-index:9;top:calc(var(--top) + 52px)}
 <div id="notice" role="status"></div>
 <button id="alert" hidden></button>
 <div id="expose" aria-hidden="true"></div>
+<section id="pingHud" aria-label="校园乒乓球赛" hidden>
+ <div id="pingBoard">
+  <div class="pingKicker"><span id="pingVenue">关圣楼　乒乓球室</span><b id="pingRival">热身</b></div>
+  <div id="pingRound"><div>你<strong id="pingHome">0</strong></div><div>同学<strong id="pingAway">0</strong></div></div>
+  <div class="pingSummary"><span>本球 <b id="pingRun">0</b> 板</span><span>最长 <b id="pingLong">0 板</b></span></div>
+ </div>
+ <div id="pingTools">
+  <button data-act="audio" title="环境音" aria-label="环境音"><i data-icon="mute"></i></button>
+  <button data-act="capture" title="拍照 C" aria-label="拍照"><i data-icon="camera"></i></button>
+  <button data-act="pause" id="pingPause" title="暂停 P" aria-label="暂停"><i data-icon="pause"></i></button>
+  <button data-act="endPing">离开球台 <kbd>Esc</kbd></button>
+ </div>
+ <div id="pingLevels"><button data-level="0"><kbd>1</kbd> 热身</button><button data-level="1"><kbd>2</kbd> 对练</button><button data-level="2"><kbd>3</kbd> 校队</button></div>
+ <div id="pingBottom">
+  <div id="pingLane" hidden><i></i><b id="pingMark"></b></div>
+  <button id="pingStrike" data-act="activity"><kbd>空格</kbd><strong id="pingAction">发球</strong><span id="pingWay">中路 · 平击</span></button>
+  <div id="pingGuide"></div>
+ </div>
+ <div id="pingControl"><span><kbd>A</kbd> <kbd>D</kbd> 左右落点</span><span><kbd>W</kbd> 快攻</span><span><kbd>S</kbd> 短球</span></div>
+ <div id="pingResult">
+  <span id="pingVenueResult">关圣楼　/　赛果</span><h2 id="pingWin"></h2><div id="pingScore"></div><p id="pingStats"></p>
+  <button data-act="recall">再来一局 <kbd>R</kbd></button><button data-act="endPing">继续漫游 <kbd>Esc</kbd></button>
+ </div>
+</section>
 <div id="overlay" hidden>
  <section id="journal" class="dialog" role="dialog" aria-label="校园挑战">
   <header><div><small>GTA-运城学院</small><h2>校园挑战</h2></div>
@@ -1006,7 +1087,7 @@ body[data-menu=group] #notice{z-index:9;top:calc(var(--top) + 52px)}
   <div id="postmarkRow"></div>
   <div id="pastimes"><button class="goMarket" data-act="errand"><i data-icon="bag"></i>顺路帮带 <b id="errandCount"></b></button>
    <button class="goGroup" data-act="group"><i data-icon="camera"></i>同学合影 <kbd>U</kbd></button>
-   <button data-event="court">练投篮</button><button data-event="track">跑 400 米</button>
+   <button data-event="ping" class="pingGo">室内乒乓球</button><button data-event="westpong" class="pingGo">露天乒乓球</button><button data-event="court">练投篮</button><button data-event="track">跑 400 米</button>
    <button data-event="classroom">听课答题</button><button data-event="reading">看书</button><button data-event="window">点餐</button><button data-event="bedroom">回寝室</button>
   </div>
   <footer><small id="recordHelp"></small><button data-act="close"><span id="recordTitle"></span><i data-icon="arrow"></i></button></footer>
@@ -1100,5 +1181,5 @@ body[data-menu=group] #notice{z-index:9;top:calc(var(--top) + 52px)}
   <footer><button data-act="reverse"><i data-icon="swap"></i>反向漫游</button><button class="resume" data-act="tour"><i data-icon="play"></i><span>从当前位置出发</span></button></footer>
  </section>
 </div>
-<script>window.campusRevision="3a36d56dda48";</script><script defer src="assets/walk-2a41c7f6c1cf.js" onerror="document.getElementById('intro').className='retry'"></script>
+<script>window.campusRevision="819cafdb7ee9";</script><script defer src="assets/walk-039f076a9a07.js" onerror="document.getElementById('intro').className='retry'"></script>
 </body></html>
