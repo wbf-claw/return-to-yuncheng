@@ -7,7 +7,7 @@
 <meta name="description" content="GTA-运城学院。从南大门走过王通楼、子夏楼和南风公寓，一路到西门。">
 <title>GTA-运城学院</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect fill='%239c4332' width='40' height='40' rx='7'/%3E%3Cpath stroke='%23fff1d9' d='M7 34V6h26v27H13V12h14v15h-8v-9' fill='none' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preload" as="script" href="assets/walk-12821e149628.js"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<link rel="preload" as="script" href="assets/walk-560d59d2a537.js"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
  color-scheme:light;
  --paper:#fff9e9;--ink:#1b352e;--dark:#0e211fd6;--sun:#ffda8c;--sun2:#f7c673;
@@ -284,6 +284,10 @@ body.touch #interact button{font-size:12px;height:40px;padding:0 12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #mapbox footer[hidden]{display:none}
 #station.outings nav{gap:10px}
+@media(min-width:760px){
+ #station.branches nav{gap:3px}
+ #station.branches button{height:clamp(31px,min(4.92vh,(100vh - 303px)/11),54px)}
+}
 #station.outings button{min-height:52px;gap:9px}
 #station.outings button b{color:#fff9e9;background:#af4e35;font-size:12px;border-radius:8px;width:46px;height:28px}
 #station.outings button+button b{background:#237463}
@@ -370,6 +374,7 @@ body.touch #interact button{font-size:12px;height:40px;padding:0 12px}
  #mapbox footer{margin-top:10px}
  #mapbox footer .resume{height:38px}
  #station:not(.outings) button{height:clamp(31px,6.05vh,39px)}
+ #station.branches:not(.outings) button{height:clamp(27px,(100vh - 236px)/11,36px)}
  #mapView{min-height:clamp(148px,53vh,337px)}
 }
 @media(max-width:1030px) and (min-width:760px){
@@ -933,6 +938,103 @@ body[data-menu] #pingHud{visibility:hidden}
 @media(max-width:1010px){#pingControl{flex-direction:column;gap:5px;align-items:start;bottom:calc(var(--bottom) + 40px)}#pingBoard{width:187px}}
 @media(max-width:760px){#pingControl{display:none}#pingHud{--top:12px;--left:12px;--right:12px}#pingTools button kbd{display:none}#pingGuide{white-space:normal;width:85vw}#pingLevels{top:calc(var(--top) + 136px)}#pingLevels kbd{display:none}#pingBoard{padding:8px 11px;width:156px}.pingKicker{font-size:10px}#pingTools{gap:4px}#pingTools button{min-width:31px;height:31px}}
 @media(max-height:500px){#pingControl{display:none}#pingBottom{bottom:8px}#pingBoard,#pingLevels{transform:scale(.77);transform-origin:top left}#pingLevels{top:calc(var(--top) + 121px)}#pingResult{transform:translate(-50%,-50%) scale(.86)}}
+
+#journal{width:min(1120px,96vw)}
+#eventList{grid-template-columns:repeat(4,minmax(0,1fr))}
+#eventList strong{padding-left:14px;font-size:clamp(14px,1.25vw,18px)}
+#eventList p,#eventList b{padding-inline:14px}
+#eventList button>span{margin-right:12px}
+.flying #hud{display:none}
+.flying #world{cursor:grab}
+.flying #world:active{cursor:grabbing}
+#flightHud{position:fixed;inset:0;z-index:2;pointer-events:none;color:#fff8ea;background:linear-gradient(#09292639,transparent 18%,transparent 72%,#091c27a3);font-variant-numeric:tabular-nums;--glass:#0a292de5;--sun:#ffd187;--mint:#92ecdb}
+#flightHud button{pointer-events:auto;transition:background-color .16s,color .16s}
+#flightHud button:hover{background:#24515a}
+#flightHud kbd{font:600 11px/1 system-ui;min-width:20px;padding:4px 5px;display:inline-flex;justify-content:center;border-radius:6px;background:#ffffff1a;border:1px solid #ffffff40}
+#airScore,#airTools button,#airCourses,#airBegin,#airData,#airControls{background:var(--glass);border:1px solid #ffffff35;box-shadow:0 5px 21px #08191f13}
+#airScore{position:absolute;top:var(--top);left:var(--left);width:221px;border-radius:17px;padding:14px 17px}
+.airRoute,.airRank,.airFine,#airRings,#airTools,#airControls,#airControls span,#airBegin,#airData,#airCourses,#airEnd nav{display:flex;align-items:center}
+.airRoute{gap:7px;font-size:15px;letter-spacing:.045em;font-weight:680}
+.airRoute i{color:var(--sun)}
+.airRoute small{font-size:11px;letter-spacing:.065em;color:#c2deda;margin-left:auto;font-weight:520}
+.airRank{gap:6px;margin:9px auto}
+.airRank b{font:620 32px/1.12 system-ui}
+.airRank span{font-size:11px;align-self:flex-end;padding-bottom:4px}
+#airRings{gap:5px;margin-left:auto}
+#airRings i{height:13px;width:13px;border-radius:50%;border:2px solid #ffffff4d}
+#airRings .next{border-color:var(--sun)}
+#airRings .pass{border-color:var(--mint);background:var(--mint)}
+#airRings .miss{border-color:#ed957d}
+.airFine{justify-content:space-between;color:#deebe7;font-size:12px}
+#airTools{position:absolute;right:var(--right);top:var(--top);gap:7px}
+#airTools button{border-radius:25px;height:41px;min-width:41px;gap:6px;padding:0 10px;font-size:12px}
+#airTools button:first-child{padding:0 13px}
+#airTools button:hover{background:#0f3f47}
+#airCourses,#airBegin,#airNote,#airControls,#airData{position:absolute;left:50%;transform:translateX(-50%);max-width:94%;white-space:nowrap}
+#airCourses{top:var(--top);border-radius:28px;padding:4px;gap:4px}
+#airCourses button{font-size:13px;border-radius:24px;padding:7px 14px;gap:7px}
+#airCourses button[aria-pressed=true]{background:#f6f0e3;color:#124341;font-weight:640}
+#airCourses [aria-pressed=true] kbd,#airLaunch kbd,#airEnd kbd{border-color:#153b3626;background:#153b3612}
+#airBegin,#airData{bottom:calc(var(--top) + 54px);border-radius:18px;padding:13px 14px 13px 22px;gap:21px}
+.airAdvice{display:grid;gap:3px;white-space:normal}
+.airAdvice strong{letter-spacing:.081em;font-size:17px}
+.airAdvice span{font-size:12px;color:#e0efe8}
+#airBegin button,#airEnd button{background:var(--sun);color:#183b35;font-weight:660;padding:14px 21px;border-radius:28px;gap:9px}
+#airBegin button:hover{background:#ffe0ad}
+#airControls{bottom:var(--top);gap:20px;border-radius:24px;padding:9px 17px;font-size:12px}
+#airControls span{gap:6px}
+#airNote{top:calc(var(--top) + 144px);left:var(--left);transform:none;font-size:17px;font-weight:650;text-shadow:0 1px 3px #10202188;color:#ffedb4;background:#173130b8;padding:8px 15px;border-radius:14px}
+#airNote.miss{font-size:15px;color:#fff}
+#airData{padding:12px 23px;font-size:12px;gap:0;line-height:1.4;white-space:normal}
+#airData div{min-width:106px;text-align:center}
+#airData div+div{border-left:1px solid #ffffff34;margin-left:16px;padding-left:16px}
+#airData b{font-size:17px;font-weight:590}
+#airData span{color:#cee4e4;display:block}
+#airEnd{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);padding:29px 34px;border-radius:20px;text-align:center;width:min(419px,91vw);background:#fff9ec;color:var(--ink);box-shadow:0 10px 60px #061f2d33}
+#airEnd>i{display:flex;justify-content:center;margin-bottom:14px;color:#17694f}
+#airEnd>i svg{width:38px;height:38px}
+#airEnd small{color:#596353;letter-spacing:.126em}
+#airEnd h2{font:690 33px/1.3 "Songti SC",serif;letter-spacing:.045em;margin:8px auto 6px}
+#airSummary{font-size:15px;font-weight:660}
+#airGift{border-top:1px dashed #8b805a6e;padding-top:16px;color:#735633;font-size:13px;margin-top:20px}
+#airEnd nav{gap:9px;margin-top:19px;justify-content:center}
+#airEnd button{background:#e8eadf;font-size:13px;padding:10px 15px}
+#airEnd button:first-child{background:#196450;color:#fff9ea}
+#airEnd button:hover{filter:brightness(1.1)}
+#flightHud:not([data-phase=ready]) #airBegin,#flightHud:not([data-phase=down]) #airEnd,#flightHud:is([data-phase=down],[data-phase=ready]) #airData,#flightHud:not([data-phase=ready],[data-phase=down]) #airCourses,#flightHud[data-phase=down] #airControls{display:none}
+@media(max-width:1010px){
+ #eventList{grid-template-columns:1fr 1fr}
+ #eventList img{aspect-ratio:2.82}
+ #airCourses button{padding-inline:10px}
+ #airTools button:first-child kbd{display:none}
+}
+@media(max-width:800px){
+ #airScore{width:177px;padding:10px 12px}
+ .airRank b{font-size:25px}
+ #airNote{top:calc(var(--top) + 128px)}
+ #airRings i{width:10px;height:10px}
+ #airCourses button{padding:6px 9px}
+ #airCourses kbd{display:none}
+}
+@media(max-width:650px){
+ #airCourses{top:calc(var(--top) + 121px)}
+ #airControls{gap:7px}
+ #airBegin{flex-direction:column;gap:8px;padding:11px;text-align:center}
+ #airData div{min-width:65px}
+ #airData div+div{margin-left:10px;padding-left:10px}
+ #airEnd{top:57%;padding:18px 14px}
+ #airEnd button{padding-inline:9px}
+ #airScore{width:155px}
+ .airRoute small{display:none}
+ #airTools button:first-child i{display:none}
+}
+@media(max-height:550px){
+ #airEnd>i,#airControls{display:none}
+ #airEnd{padding:16px;top:57%}
+ #airBegin,#airData{bottom:14px}
+ #airScore{padding:7px 11px;width:161px}
+ .airRank{margin:4px auto}
+}
 </style>
 </head>
 <body>
@@ -1046,6 +1148,43 @@ body[data-menu] #pingHud{visibility:hidden}
 <div id="notice" role="status"></div>
 <button id="alert" hidden></button>
 <div id="expose" aria-hidden="true"></div>
+<section id="flightHud" aria-label="弧廊纸飞机" hidden>
+ <div id="airScore">
+  <div class="airRoute"><i data-icon="dart"></i>弧廊纸飞机 <small id="airSide"></small></div>
+  <div class="airRank"><b id="airTotal">0</b><span>分</span><div id="airRings"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="airFine"><span id="airCount"></span><span id="airBest"></span></div>
+ </div>
+ <div id="airTools">
+  <button data-act="endFlight"><i data-icon="back"></i>回平台 <kbd>Esc</kbd></button>
+  <button data-act="capture" title="拍照 C" aria-label="给纸飞机拍照"><i data-icon="camera"></i></button>
+  <button data-act="pause" id="airPause" title="暂停 P" aria-label="暂停"><i data-icon="pause"></i></button>
+ </div>
+ <div id="airCourses">
+   <button data-curve="0"><kbd>1</kbd>初飞</button>
+   <button data-curve="1"><kbd>2</kbd>回旋</button>
+   <button data-curve="2"><kbd>3</kbd>侧风</button>
+ </div>
+ <div id="airNote"></div>
+ <section id="airBegin">
+   <div class="airAdvice"><strong id="airName"></strong><span id="airHint"></span></div>
+   <button data-act="activity" id="airLaunch"><kbd>空格</kbd>投出纸飞机 <i data-icon="dart"></i></button>
+ </section>
+ <div id="airData">
+  <div><span>高度</span><b id="airHeight"></b> 米</div>
+  <div><span>下个光环</span><b id="airAim"></b></div>
+  <div><span>侧风</span><b id="airWind"></b></div>
+ </div>
+ <div id="airControls">
+   <span><kbd>A</kbd><kbd>D</kbd>转向</span><span><kbd>W</kbd>俯冲</span><span><kbd>S</kbd>抬头</span><span><kbd>R</kbd>再来</span>
+ </div>
+ <section id="airEnd">
+   <i data-icon="dart"></i><small id="airStamp"></small>
+   <h2 id="airVerdict"></h2>
+   <p id="airSummary"></p>
+   <p id="airGift"></p>
+   <nav><button data-act="activity">再飞一次 <kbd>空格</kbd></button><button data-act="endFlight">逛展厅 <kbd>Esc</kbd></button></nav>
+ </section>
+</section>
 <section id="pingHud" aria-label="校园乒乓球赛" hidden>
  <div id="pingBoard">
   <div class="pingKicker"><span id="pingVenue">关圣楼　乒乓球室</span><b id="pingRival">热身</b></div>
@@ -1093,6 +1232,12 @@ body[data-menu] #pingHud{visibility:hidden}
     <strong>校园八景</strong><span id="photoStatus"></span>
     <p>从校门到西门，找准角度按 C 拍照。集齐八景，留一张校园拼图。</p>
     <b><span id="photoAction"></span><i data-icon="arrow"></i></b>
+   </button>
+   <button data-event="glide">
+    <img data-scene="glide" alt="从王通楼弧廊放飞纸飞机">
+    <strong>弧廊纸飞机</strong><span id="glideStatus">3 条航线</span>
+    <p>在王通楼上掷出纸飞机。迎着风穿过五道光环，越靠近圆心，得分越高。</p>
+    <b>去放飞<i data-icon="arrow"></i></b>
    </button>
   </div>
   <div id="envelope">
@@ -1197,5 +1342,5 @@ body[data-menu] #pingHud{visibility:hidden}
   <footer><button data-act="reverse"><i data-icon="swap"></i>反向漫游</button><button class="resume" data-act="tour"><i data-icon="play"></i><span>从当前位置出发</span></button></footer>
  </section>
 </div>
-<script>window.campusRevision="3e267aff949c";</script><script defer src="assets/walk-12821e149628.js" onerror="document.getElementById('intro').className='retry'"></script>
+<script>window.campusRevision="69d02c9a6435";</script><script defer src="assets/walk-560d59d2a537.js" onerror="document.getElementById('intro').className='retry'"></script>
 </body></html>
