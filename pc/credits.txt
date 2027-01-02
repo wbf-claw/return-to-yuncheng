@@ -23,6 +23,7 @@ https://polyhaven.com/a/periwinkle_plant
 方位核对 © OpenStreetMap contributors https://www.openstreetmap.org/copyright
 总图位置参照 Esri World Imagery / Vantor / DigitalGlobe
 室内光照、程序化植物、角色与道具由本项目制作。
+食堂内的末节得分图解为原创无声三维动画。比赛数据参考 NBA（0021501228）、ESPN（400829115）。
 
 The MIT License
 

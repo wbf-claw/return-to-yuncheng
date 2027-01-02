@@ -7,7 +7,7 @@
 <meta name="description" content="GTA-运城学院。从南大门走过王通楼、子夏楼和南风公寓，一路到西门。">
 <title>GTA-运城学院</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect fill='%239c4332' width='40' height='40' rx='7'/%3E%3Cpath stroke='%23fff1d9' d='M7 34V6h26v27H13V12h14v15h-8v-9' fill='none' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preload" as="script" href="assets/walk-b030f1682fd6.js"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<link rel="preload" as="script" href="assets/walk-e5ac7160b1dc.js"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
  color-scheme:light;
  --paper:#fff9e9;--ink:#1b352e;--dark:#0e211fd6;--sun:#ffda8c;--sun2:#f7c673;
@@ -109,6 +109,7 @@ body[data-riding] #motion #brake{display:flex}
 body[data-riding] #motion #run,body[data-riding] #path,body[data-riding] .keys{display:none}
 #meter{bottom:var(--bottom);left:var(--left);border-radius:26px;gap:6px;font-size:12px;padding:2px 17px 4px;font-variant-numeric:tabular-nums}
 #meter strong{font-size:24px}
+#meter strong.boost{color:var(--sun)}
 body:not([data-riding]) #meter,#joystick,#run{display:none}
 #notice,#alert{z-index:3;top:calc(var(--top) + 50px);left:50%;width:max-content;max-width:min(80vw,510px);transform:translateX(-50%);opacity:0;font-size:14px;line-height:1.5;text-align:center;border-radius:30px;padding:9px 19px;transition:opacity .23s;letter-spacing:.033em}
 #notice{pointer-events:none}
@@ -1035,6 +1036,41 @@ body[data-menu] #pingHud{visibility:hidden}
  #airScore{padding:7px 11px;width:161px}
  .airRank{margin:4px auto}
 }
+
+#overlay:not([data-panel=watch]) #watch,#overlay[data-panel=watch]>:not(#watch){display:none}
+#overlay[data-panel=watch]{background:#040f13ab}
+#watchHere{bottom:calc(var(--bottom) + 61px);right:var(--right);height:43px;padding:0 15px;border-radius:15px;color:#ffefc2;background:#132c2ff2;border:1px solid #ecdcb364;box-shadow:var(--depth);font-weight:640}
+#watchHere i{color:var(--sun)}
+#watch{width:min(1120px,100%,calc(177.77vh - 376px));min-width:min(440px,100%);padding:16px 18px 17px;max-height:100%;border:1px solid #dae5de4a;background:#102729f5;color:#f8f5e8;box-shadow:0 40px 90px #0006;border-radius:20px}
+#watch header,#watch .tvLine,#watch footer,#watch .tvSource{display:flex;align-items:center}
+#watch header{margin:0 0 13px;justify-content:space-between}
+#tvCaption{font-size:clamp(16px,2.3vw,23px);font-weight:690}
+#watch header small{font-size:11px;letter-spacing:.11em;color:#c6d6cc}
+#watch video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:pointer;background:#080c14;border-radius:7px}
+#watch .tvLine{gap:10px;margin:13px 0}
+#watch .tvLine button{min-width:51px}
+#watch button,#watch a{background:#ffffff0f;border:1px solid #fff2;padding:7px 12px;line-height:1.35;border-radius:10px;text-decoration:none;color:inherit;font-size:13px}
+#watch a{white-space:nowrap}
+#watch :is(button,a):is(:hover,:focus-visible){background:#ffffff24}
+#watch #tvPlay{background:var(--sun);color:var(--ink);font-weight:670}
+#tvSeek{flex:1;accent-color:var(--sun);width:50px;cursor:pointer;touch-action:none;min-height:22px}
+#tvClock{font-variant-numeric:tabular-nums;font-size:13px}
+#watch footer{justify-content:space-between;border-top:1px solid #ffffff24;gap:10px;flex-wrap:wrap;padding-top:12px}
+#watch .tvSource{gap:8px;flex-wrap:wrap}
+#tvNotice{color:#b9c9be;font-size:13px}
+body[data-menu=watch] #hud{visibility:hidden}
+@media(max-width:700px){
+ #watch{padding:12px;width:100%}
+ #watch .tvLine{gap:5px;flex-wrap:wrap}
+ #watch :is(button,a){padding:6px 9px}
+ #watchHere{bottom:calc(var(--bottom) + 126px)}
+ #tvClock{font-size:11px}
+}
+#fromHall h3{font-size:12px;font-weight:570;letter-spacing:.09em;margin:19px 0 7px;color:#68786d}
+#memories{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+#station.outings #memories button{padding:4px 8px;justify-content:center;min-height:39px;height:auto;font-size:13px;background:#e3ece2;color:#224d41}
+#station.outings #memories button:hover{background:#c9e2d3}
+@media(max-height:690px){#fromHall h3{margin-top:7px}#station.outings #memories button{min-height:34px}}
 </style>
 </head>
 <body>
@@ -1124,6 +1160,7 @@ body[data-menu] #pingHud{visibility:hidden}
    <button data-act="exit" title="沿楼梯和走廊回到楼外 X"><i data-icon="out"></i>出楼<kbd>X</kbd></button>
   </div><small id="prompt"></small></div>
   <div id="seatHint" hidden><i data-icon="nav"></i><span></span></div>
+  <button id="watchHere" data-act="watch" hidden><i data-icon="play"></i>看电视<kbd>I</kbd></button>
   <button id="nearTask" data-act="activity" hidden><i data-icon="play"></i><span></span><kbd>空格</kbd></button>
   <section id="task" hidden>
    <div class="taskTitle"><i></i><small></small><button data-act="activity" title="退出互动"><span>起身</span><kbd>空格</kbd></button></div>
@@ -1210,6 +1247,27 @@ body[data-menu] #pingHud{visibility:hidden}
  </div>
 </section>
 <div id="overlay" hidden>
+ <section id="watch" class="dialog" role="dialog" aria-modal="true" aria-label="二食堂电视">
+  <header>
+   <div><small>后稷二食堂　/　一楼</small><h2 id="tvCaption">2016 NBA · 科比退役战</h2></div>
+   <button id="tvExit" data-act="watch">返回餐厅 <kbd>Esc</kbd></button>
+  </header>
+  <video id="matchVideo" muted playsinline loop preload="none" aria-label="科比退役战末节回合图解"></video>
+  <div class="tvLine">
+   <button id="tvPlay">播放</button><button id="tvAgain">从头看</button>
+   <input type="range" id="tvSeek" value="0" min="0" max="34" step="0.01" aria-label="播放进度">
+   <span id="tvClock">0:00 / 0:34</span><button id="tvSound" hidden>开启声音</button>
+  </div>
+  <footer>
+   <span id="tvNotice" role="status">末节九次得分 · 三维图解</span>
+   <div class="tvSource">
+    <input type="file" id="tvFile" hidden accept="video/*">
+    <button id="tvReset" hidden>恢复赛事图解</button>
+    <button id="tvPick" title="只在本机打开，不会上传">选本机录像</button>
+    <a href="https://www.nba.com/watch/video/kobes-final-game" target="_blank" rel="noopener noreferrer">NBA 官方回放 ↗</a>
+   </div>
+  </footer>
+ </section>
  <section id="journal" class="dialog" role="dialog" aria-label="校园挑战">
   <header><div><small>GTA-运城学院</small><h2>校园挑战</h2></div>
     <button data-act="close" aria-label="收起挑战"><i data-icon="close"></i></button>
@@ -1337,10 +1395,19 @@ body[data-menu] #pingHud{visibility:hidden}
   <header><div><small>运城学院　/　新校区</small><h2>校园地图</h2></div><div id="scope" role="group" aria-label="地图范围"><button data-act="stops" aria-pressed="true">沿途八站</button><button data-act="inside" aria-pressed="false">走进楼内</button><button data-act="more" aria-pressed="false">更多地点</button><button data-act="outings" aria-pressed="false">二斋出发</button></div><button data-act="close" aria-label="关闭地图"><i data-icon="close"></i></button></header>
   <div id="mapLayout">
    <div id="mapView"><canvas id="plan" aria-label="点击编号直达"></canvas><span class="caption"><i data-icon="route"></i><span id="mapCaption">南大门至西门　约 2.86 公里</span></span></div>
-   <section id="station"><div>选择地点直达</div><nav></nav><p id="floorInfo" hidden>点编号可直接到楼里。<br>绿牌寝室可以进，门靠近后自动开。<br>按 X 沿原路回到楼外。</p><p id="fromHall" hidden>走出南风二斋，左转沿羽毛球场外侧到跑道，右转沿西区生活路进食堂。<br><br>途中可以自由走动，到站后可原路返回。</p></section>
+   <section id="station"><div>选择地点直达</div><nav></nav><p id="floorInfo" hidden>点编号可直接到楼里。<br>绿牌寝室可以进，门靠近后自动开。<br>按 X 沿原路回到楼外。</p><section id="fromHall" hidden>
+    <p>选上面的路线，从门厅开始走。途中可以自己走，也可以原路返回。</p>
+    <h3>沿途直达</h3>
+    <div id="memories">
+     <button data-visit="fieldgate" title="穿过东门，下四级台阶到跑道。">西操场东门</button>
+     <button data-visit="rostrum" title="从主席台左右两边都可以上台。">主席台</button>
+     <button data-visit="bars" title="按空格上杠，按住 W 拉起，松开回落。">北侧健身区</button>
+     <button data-visit="tv" title="按 I 放大观看，按 Esc 回到餐厅。">食堂电视</button>
+    </div>
+   </section></section>
   </div>
   <footer><button data-act="reverse"><i data-icon="swap"></i>反向漫游</button><button class="resume" data-act="tour"><i data-icon="play"></i><span>从当前位置出发</span></button></footer>
  </section>
 </div>
-<script>window.campusRevision="01729eaf15d0";</script><script defer src="assets/walk-b030f1682fd6.js" onerror="document.getElementById('intro').className='retry'"></script>
+<script>window.campusRevision="94fc04800b1f";</script><script defer src="assets/walk-e5ac7160b1dc.js" onerror="document.getElementById('intro').className='retry'"></script>
 </body></html>
